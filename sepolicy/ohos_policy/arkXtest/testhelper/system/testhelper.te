@@ -49,4 +49,16 @@ developer_only(`
     allow testhelper data_local_tmp:file { getattr map read open };
     # avc:  denied  { search } for  pid=28244 comm="testhelper" name="/" dev="mmcblk0p15" ino=3 scontext=u:r:testhelper:s0 tcontext=u:object_r:data_file:s0 tclass=dir permissive=1
     allow testhelper data_file:dir { search };
+
+    # avc: denied { search } for pid=9611, comm="testhelper", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:testhelper:s0 tcontext=u:object_r:hmdfs:s0 tclass=dir permissive=0
+    allow testhelper hmdfs:dir { search };
+    # avc: denied { open read } for pid=9611, comm="testhelper", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:testhelper:s0 tcontext=u:object_r:hmdfs:s0 tclass=file permissive=0
+    allow testhelper hmdfs:file { open read };
+    # avc: denied { search } for pid=9611, comm="testhelper", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:testhelper:s0 tcontext=u:object_r:data_user_file:s0 tclass=dir permissive=0
+    allow testhelper data_user_file:dir { search };
+
+    # avc: denied { search } for pid=9611, comm="testhelper", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:testhelper:s0 tcontext=u:object_r:system_usr_file:s0 tclass=dir permissive=0
+    allow testhelper system_usr_file:dir { search };
+    # avc: denied { getattr map open read } for pid=9611, comm="testhelper", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:testhelper:s0 tcontext=u:object_r:system_usr_file:s0 tclass=file permissive=0
+    allow testhelper system_usr_file:file { getattr map open read };
 ')

@@ -21,4 +21,6 @@ developer_only(`
     allow font_manager_server data_local_tmp:file { read open getattr map };
     # avc: denied { use } for pid=9911, comm="/system/bin/sa_main"  name="/data/local/tmp/test.ttf" dev="/dev/block/platform/fa500000.ufs/by-name/userdata" ino=42111 scontext=u:r:font_manager_server:s0 tcontext=u:object_r:test_server:s0 tclass=fd permissive=1
     allow font_manager_server test_server:fd { use };
+    # avc: denied { read open getattr map } for pid=unknown, comm="font_manager_server", path="/data/user/font_file" dev="/dev/block/by-name/userdata" scontext=u:r:font_manager_server:s0 tcontext=u:object_r:data_user_file:s0 tclass=file permissive=0
+    allow font_manager_server data_user_file:file { read open getattr map };
 ')
