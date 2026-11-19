@@ -102,10 +102,6 @@ developer_only(`
     allow uitest hmdfs:dir { search };
     # avc: denied { getattr map open read } for pid=10835, comm="uitest", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:uitest:s0 tcontext=u:object_r:hmdfs:s0 tclass=file permissive=1
     allow uitest hmdfs:file { getattr map open read };
-    # avc: denied { search } for pid=10835, comm="uitest", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:uitest:s0 tcontext=u:object_r:usr_lib_file:s0 tclass=dir permissive=1
-    allow uitest usr_lib_file:dir { search };
-    # avc: denied { search } for pid=10835, comm="uitest", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:uitest:s0 tcontext=u:object_r:usr_local_file:s0 tclass=dir permissive=1
-    allow uitest usr_local_file:dir { search };
     # avc: denied { search } for pid=10835, comm="uitest", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:uitest:s0 tcontext=u:object_r:data_user_file:s0 tclass=dir permissive=1
     allow uitest data_user_file:dir { search };
 
