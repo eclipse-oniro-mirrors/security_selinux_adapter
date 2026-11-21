@@ -23,6 +23,11 @@ allow system_basic_hap_attr system_basic_hap_attr:udp_socket { getattr create se
 allow system_basic_hap_attr netmsg:tcp_socket { node_bind name_connect };
 allow system_basic_hap_attr sa_comm_vpn_manager_service:samgr_class { get };
 allow system_basic_hap_attr netsysnative:fd { use };
+#avc: denied { read } for scontext=u:r:system_basic_hap:s0 tcontext=u:r:netsysnative:s0 tclass=udp_socket permissive=0
+# UDP TPROXY socket is created by netsysnative and dup'ed to the system_basic app,
+# the socket keeps netsysnative label so the app needs read permission to recvmsg it.
+allow system_basic_hap_attr netsysnative:udp_socket { read };
+
 allow system_basic_hap_attr dev_tun_file:chr_file { read write };
 
 allow system_basic_hap_attr sa_comm_net_stats_manager_service:samgr_class { get };
