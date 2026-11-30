@@ -83,6 +83,13 @@ allow aimgr claw_cli:dir { search };
 # avc: denied { getattr } for pid=15504, comm="/system/bin/sa_main"  name="/18234" dev="" ino=41583 scontext=u:r:aimgr:s0 tcontext=u:r:claw_cli:s0:x243,x334,x512,x868,x1024 tclass=file permissive=1
 allow aimgr claw_cli:file { open read getattr };
 
+# avc: denied { search } for pid=3987, comm="/system/bin/sa_main"  name="/9096" dev="" ino=21470 scontext=u:r:aimgr:s0 tcontext=u:r:ai_shell:s0 tclass=dir permissive=1
+allow aimgr ai_shell:dir { search getattr };
+
+# avc: denied { open } for pid=3987, comm="/system/bin/sa_main"  path="/proc/9096/stat" dev="" ino=21471 scontext=u:r:aimgr:s0 tcontext=u:r:ai_shell:s0 tclass=file permissive=1
+# avc: denied { read } for pid=3987, comm="/system/bin/sa_main"  path="/proc/9096/stat" dev="" ino=21471 scontext=u:r:aimgr:s0 tcontext=u:r:ai_shell:s0 tclass=file permissive=1
+allow aimgr ai_shell:file { open read getattr };
+
 # avc: denied { getpgid } for pid=19669, comm="/system/bin/sa_main"  scontext=u:r:aimgr:s0 tcontext=u:r:ai_shell:s0 tclass=process permissive=1
 # avc: denied { signal } for pid=10041, comm="/system/bin/sa_main"  scontext=u:r:aimgr:s0 tcontext=u:r:ai_shell:s0 tclass=process permissive=0
 # avc: denied { sigkill } for pid=10572, comm="/system/bin/sa_main"  scontext=u:r:aimgr:s0 tcontext=u:r:ai_shell:s0 tclass=process permissive=0
