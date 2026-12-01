@@ -23,4 +23,13 @@ allow init cert_manager_service_file:file { relabelto };
 # avc: denied { search } for pid=1, comm="/bin/init"  name="/service/el1/public/for-all-app/cert_manager_service" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=57792 scontext=u:r:init:s0 tcontext=u:object_r:cert_manager_for_all_app_file:s0 tclass=dir permissive=1
 # avc: denied { setattr } for pid=1, comm="/bin/init"  name="/service/el1/public/for-all-app/cert_manager_service" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=57792 scontext=u:r:init:s0 tcontext=u:object_r:cert_manager_for_all_app_file:s0 tclass=dir permissive=1
 # avc: denied { write add_name search } for pid=1, comm="/bin/init"  name="/service/el1/public/for-all-app/cert_manager_service" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=57792 scontext=u:r:init:s0 tcontext=u:object_r:cert_manager_for_all_app_file:s0 tclass=dir permissive=1
-allow init cert_manager_for_all_app_file:dir { create getattr open read relabelto search setattr write add_name };
+# avc: denied { remove_name } for  pid=1 comm="init" name="certRevocationPolicy_cloud_temp.cfg" dev="vdf" ino=1841 scontext=u:r:init:s0 tcontext=u:object_r:cert_manager_for_all_app_file:s0 tclass=dir permissive=1
+allow init cert_manager_for_all_app_file:dir { create getattr open read relabelto search setattr write add_name remove_name };
+
+# avc: denied { create } for  pid=1 comm="init" name="certRevocationPolicy_cloud_temp.cfg" scontext=u:r:init:s0 tcontext=u:object_r:cert_manager_for_all_app_file:s0 tclass=file permissive=1
+# avc: denied { write open } for  pid=1 comm="init" path="/data/service/el1/public/for-all-app/cert_manager_service/certificates/revocation/forceCheck/certRevocationPolicy_cloud_temp.cfg" dev="vdf" ino=1841 scontext=u:r:init:s0 tcontext=u:object_r:cert_manager_for_all_app_file:s0 tclass=file permissive=1
+# avc: denied { read } for  pid=1 comm="init" name="certRevocationPolicy_cloud_temp.cfg" dev="vdf" ino=1841 scontext=u:r:init:s0 tcontext=u:object_r:cert_manager_for_all_app_file:s0 tclass=file permissive=1
+# avc: denied { getattr } for  pid=1 comm="init" path="/data/service/el1/public/for-all-app/cert_manager_service/certificates/revocation/forceCheck/certRevocationPolicy_cloud_temp.cfg" dev="vdf" ino=1841 scontext=u:r:init:s0 tcontext=u:object_r:cert_manager_for_all_app_file:s0 tclass=file permissive=1
+# avc: denied { unlink } for  pid=1 comm="init" name="certRevocationPolicy_cloud_temp.cfg" dev="vdf" ino=1841 scontext=u:r:init:s0 tcontext=u:object_r:cert_manager_for_all_app_file:s0 tclass=file permissive=1
+# avc: denied { setattr } for  pid=1 comm="init" name="certRevocationPolicy_cloud.cfg" dev="vdf" ino=1844 scontext=u:r:init:s0 tcontext=u:object_r:cert_manager_for_all_app_file:s0 tclass=file permissive=1
+allow init cert_manager_for_all_app_file:file { create getattr open read setattr unlink write };
