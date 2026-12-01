@@ -17,3 +17,7 @@ allow hap_domain sa_secure_access_fence:samgr_class { get };
 # avc: denied { call } for pid=7611, comm="/system/bin/appspawn"  scontext=u:r:normal_hap:s0 tcontext=u:r:secure_access_fence:s0 tclass=binder permissive=1
 # avc: denied { transfer } for pid=7611, comm="/system/bin/appspawn"  scontext=u:r:normal_hap:s0 tcontext=u:r:secure_access_fence:s0 tclass=binder permissive=1
 binder_call(hap_domain, secure_access_fence);
+
+# avc: denied { call } for pid=3299, comm="/system/bin/sa_main"  scontext=u:r:secure_access_fence:s0 tcontext=u:r:normal_hap:s0 tclass=binder permissive=1
+# avc: denied { transfer } for pid=3299, comm="/system/bin/sa_main"  scontext=u:r:secure_access_fence:s0 tcontext=u:r:normal_hap:s0 tclass=binder permissive=1
+binder_call(secure_access_fence, hap_domain);
