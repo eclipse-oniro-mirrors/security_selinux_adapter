@@ -110,7 +110,8 @@ allow claw_sandbox_loader normal_hap_attr:fd { use };
 
 # avc: denied { read } path="/proc/3671/smaps_rollup" comm="/system/bin/claw_sandbox" scontext=u:r:claw_sandbox_loader:s0 tcontext=o:r:normal_hap:s0 tclass=file
 # avc: denied { open } path="/proc/3671/ns/mnt" comm="/system/bin/claw_sandbox" scontext=u:r:claw_sandbox_loader:s0 tcontext=o:r:normal_hap:s0 tclass=file
-allow claw_sandbox_loader normal_hap_attr:file { read open };
+# avc: denied { getattr } for pid=18038 ... path="/proc/17765/cgroup" ... tcontext=u:r:normal_hap:s0 tclass=file permissive=0
+allow claw_sandbox_loader normal_hap_attr:file { read open getattr };
 
 # avc: denied { search } comm="/system/bin/claw_sandbox" name="/19325" scontext=u:r:claw_sandbox_loader:s0 tcontext=o:r:normal_hap:s0 tclass=dir
 # avc: denied { read } comm="/system/bin/claw_sandbox" name="/proc/19325" scontext=u:r:claw_sandbox_loader:s0 tcontext=o:r:normal_hap:s0:x55,x334,x512,x868,x1024 tclass=dir
@@ -170,6 +171,26 @@ allow claw_sandbox_loader tmpfs:filesystem { unmount };
 # avc: denied { create } for pid=22787 comm="claw_sandbox" name="/sandbox/claw/ed419558d046e11c/lib" dev="tmpfs" scontext=u:r:claw_sandbox_loader:s0 tcontext=u:object_r:tmpfs:s0 tclass=lnk_file
 # avc: denied { unlink } for pid=47621, comm="/system/bin/claw_sandbox"  name="/sandbox/100/com.huawei.hmos.vassistant/mnt/sandbox/claw/547fff5057ef4f9a/bin" dev="tmpfs" ino=5989 scontext=u:r:claw_sandbox_loader:s0 tcontext=u:object_r:tmpfs:s0:x63,x334,x512,x868,x1024 tclass=lnk_file permissive=1
 allow claw_sandbox_loader tmpfs:lnk_file { create unlink };
+
+# avc: denied { create } for pid=54627 ... name=".../claw/9f6fee5bd0c5a4bf.lock" dev="tmpfs" ... tcontext=u:object_r:tmpfs:s0 tclass=file permissive=0
+# avc: denied { open } for pid=54627 ... path=".../claw/157e7eb4416c23dc.lock" dev="tmpfs" ... tcontext=u:object_r:tmpfs:s0 tclass=file permissive=0
+# avc: denied { getattr } for pid=10234 ... path=".../claw/76554bbfa10fbf15.lock" ... tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+# avc: denied { lock } for pid=10234 ... path=".../claw/76554bbfa10fbf15.lock" ... tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+# avc: denied { unlink } for pid=9595 ... name=".../claw/9d083ea773e76bb4.dead.9595.lock" ... tcontext=u:object_r:tmpfs:s0 tclass=file permissive=1
+allow claw_sandbox_loader tmpfs:file { create open getattr lock unlink };
+
+# avc: denied { open } for pid=10234 ... path="/dev/memcg/100/.../cgroup.procs" ... tcontext=u:object_r:cgroup:s0 tclass=file permissive=1
+# avc: denied { write } for pid=10234 ... path="/dev/memcg/100/.../cgroup.procs" ... tcontext=u:object_r:cgroup:s0 tclass=file permissive=1
+allow claw_sandbox_loader cgroup:file { open write };
+
+# avc: denied { write add_name } for pid=10234 ... name="/memory/default" ... tcontext=u:object_r:cgroup:s0 tclass=dir permissive=1
+# avc: denied { create } for pid=10234 ... name="/memory/default/cli_sandbox" ... tcontext=u:object_r:cgroup:s0 tclass=dir permissive=1
+# avc: denied { open } for pid=10400 ... path="/dev/pids/cli_sandbox/100/..." ... tcontext=u:object_r:cgroup:s0 tclass=dir permissive=0
+# avc: denied { read } for pid=40162 ... path="/dev/memcg/cli_sandbox/100/..." ... tcontext=u:object_r:cgroup:s0 tclass=dir permissive=0
+# avc: denied { remove_name } for pid=40162 ... name="/memory/default/cli_sandbox/100/..." ... tcontext=u:object_r:cgroup:s0 tclass=dir permissive=0
+# avc: denied { rmdir } for pid=9595 ... name="/pids/default/cli_sandbox/100/..." ... tcontext=u:object_r:cgroup:s0 tclass=dir permissive=1
+# avc: denied { search } for pid=14947 ... name="/memory/default" dev="none" ... tcontext=u:object_r:cgroup:s0 tclass=dir permissive=0
+allow claw_sandbox_loader cgroup:dir { create write add_name read remove_name open rmdir search };
 
 # avc: denied { use } comm="/system/bin/claw_sandbox" path="/dev/ashmem" scontext=u:r:claw_sandbox_loader:s0 tcontext=u:r:usb_service:s0 tclass=fd
 allow claw_sandbox_loader usb_service:fd { use };
