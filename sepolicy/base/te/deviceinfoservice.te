@@ -34,7 +34,7 @@ allow deviceinfoservice hw_sc_param:file { map open read };
 allow deviceinfoservice init_param:file { map open read };
 allow deviceinfoservice init_svc_param:file { map open read };
 allow deviceinfoservice input_pointer_device_param:file { map open read };
-allow deviceinfoservice memmgrservice { call transfer };
+allow deviceinfoservice memmgrservice:binder { call transfer };
 allow deviceinfoservice net_param:file { map open read };
 allow deviceinfoservice net_tcp_param:file { map open read };
 allow deviceinfoservice ohos_boot_param:file { map open read };
