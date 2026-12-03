@@ -1,0 +1,49 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+allow compatibility_config_center sa_comp_config_center_service:samgr_class add;
+allow compatibility_config_center compatibility_config_center:unix_dgram_socket { getopt setopt };
+
+allow compatibility_config_center dev_kmsg_file:chr_file { write };
+allow compatibility_config_center dev_unix_socket:dir search;
+allow compatibility_config_center data_service_el1_file:dir { getattr search setattr ioctl open read write create add_name remove_name };
+allow compatibility_config_center data_service_el1_file:file { getattr ioctl lock map open read write setattr create unlink rename append };
+allowxperm compatibility_config_center data_service_el1_file:file ioctl { 0xf50c 0xf546 0xf547 0x1261 0x5413 };
+allowxperm compatibility_config_center data_service_el1_file:dir ioctl { 0xf546 };
+
+binder_call(compatibility_config_center, foundation)
+allow compatibility_config_center update_param_file:dir search;
+allow compatibility_config_center update_param_install_file:dir search;
+allow compatibility_config_center update_param_install_file_system:dir search;
+allow compatibility_config_center update_param_install_file_system:file { getattr open read };
+
+binder_call(compatibility_config_center, accountmgr)
+allow compatibility_config_center sa_accountmgr:samgr_class get;
+
+allow compatibility_config_center sa_distributeddata_service:samgr_class get;
+allow compatibility_config_center distributeddata:binder { call transfer };
+
+allow compatibility_config_center sa_foundation_bms:samgr_class get;
+allow compatibility_config_center sa_foundation_cesfwk_service:samgr_class get;
+
+allow compatibility_config_center devinfo_type_param:file { map open read };
+allow compatibility_config_center sysfs_devices_system_cpu:dir { open read };
+allow compatibility_config_center sysfs_devices_system_cpu:file { getattr open read };
+
+allow compatibility_config_center paramservice_socket:sock_file write;
+allow compatibility_config_center mdc_param:parameter_service set;
+allow compatibility_config_center kernel:unix_stream_socket connectto;
+
+allow compatibility_config_center data_file:dir { search };
+
+allow compatibility_config_center dev_ashmem_file:chr_file { open read write };

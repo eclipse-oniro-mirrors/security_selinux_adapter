@@ -146,7 +146,8 @@
             "ohos_object_editor_service",
             "disk_manager",
             "histogram_sa",
-            "storage_space_manager"
+            "storage_space_manager",
+            "compatibility_config_center"
         ],
         "rgm_violator_sadomain": [],
         "hap_domain": [
