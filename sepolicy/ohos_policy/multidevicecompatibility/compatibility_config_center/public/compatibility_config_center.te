@@ -12,4 +12,4 @@
 # limitations under the License.
 
 type compatibility_config_center, sadomain, domain;
-typeattribute compatibility_config_center, devinfo_type_allow_attr;
+typeattribute compatibility_config_center devinfo_type_allow_attr;
