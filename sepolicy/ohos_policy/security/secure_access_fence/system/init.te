@@ -17,5 +17,7 @@
 allow init secure_access_fence:process { rlimitinh siginh transition };
 
 init_relabel(data_service_el1_public_secure_access_fence_file);
+# avc: denied { getattr } for pid=1, comm="/bin/init" path="/data/service/el1/public/secure_access_fence" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=3096 scontext=u:r:init:s0 tcontext=u:object_r:data_service_el1_public_secure_access_fence_file:s0 tclass=dir permissive=0
+allow init data_service_el1_public_secure_access_fence_file:dir { getattr };
 
 allow init secure_access_fence:process { setsched };
