@@ -15,6 +15,7 @@ ohos.servicectrl.           u:object_r:servicectrl_param:s0
 ohos.servicectrl.reboot.    u:object_r:servicectrl_reboot_param:s0
 ohos.boot.                  u:object_r:ohos_boot_param:s0
 bootevent.                  u:object_r:bootevent_param:s0
+bootdeferevent.             u:object_r:bootevent_param:s0
 startup.device.             u:object_r:servicectrl_reboot_param:s0
 
 const.build.                u:object_r:devinfo_public_param:s0
