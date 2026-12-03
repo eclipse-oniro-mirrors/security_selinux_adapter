@@ -865,8 +865,7 @@ int HapContext::HapDomainSetcontext(HapDomainInfo& hapDomainInfo)
             return -SELINUX_SET_CONTEXT_ERROR;
         }
     }
-    selinux_log(SELINUX_INFO, "Hap setcon finish, context for %s is relabeled to %s\n",
-        hapDomainInfo.packageName.c_str(), typeContext);
+    selinux_log(SELINUX_INFO, "hapcon: %s\n", typeContext);
 
     FreeContext(oldTypeContext, con);
     return SELINUX_SUCC;
