@@ -22,9 +22,9 @@ allow input_hap input_sandbox_data_file:file
 allow input_hap input_sandbox_data_file:sock_file { append create getattr lock map open read rename setattr unlink watch watch_reads write };
 allowxperm input_hap input_sandbox_data_file:file ioctl { 0xf501 0xf502 0xf50c 0xf546 0xf547 };
 
-neverallow { hap_domain -input_hap developer_only(`-input_debug_hap') } input_sandbox_data_file:dir
+neverallow { hap_domain -input_hap developer_only(`-input_debug_hap') phone_only(`-hap_domain') tablet_only(`-hap_domain') tablet_hybrid_only(`-hap_domain') emulator_only(`-hap_domain')} input_sandbox_data_file:dir
     { create open read write search rename reparent setattr getattr relabelfrom relabelto add_name remove_name rmdir lock ioctl watch watch_reads mounton };
-neverallow { hap_domain -input_hap developer_only(`-input_debug_hap') } input_sandbox_data_file:file
+neverallow { hap_domain -input_hap developer_only(`-input_debug_hap') phone_only(`-hap_domain') tablet_only(`-hap_domain') tablet_hybrid_only(`-hap_domain') emulator_only(`-hap_domain')} input_sandbox_data_file:file
     { create open read getattr setattr lock append map execute watch watch_reads unlink relabelfrom relabelto rename ioctl };
 neverallow { hap_domain -input_hap developer_only(`-input_debug_hap') } input_sandbox_data_file:sock_file { append create getattr lock map open read rename setattr unlink watch watch_reads write };
 
