@@ -157,4 +157,4 @@ allow usb_service powermgr:binder { call };
 allow usb_service sa_hdf_ext_devmgr:binder { get };
 
 # avc: denied { call } for service=1823 comm="/system/bin/sa_main" scontext=u:r:usb_service:s0 tcontext=u:r:hdf_ext_devmgr:s0 tclass=binder permissive=0
-allow usb_service hdf_ext_devmgr:binder { get };
+allow usb_service hdf_ext_devmgr:binder { call };
