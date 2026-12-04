@@ -154,7 +154,7 @@ allow usb_service sa_powermgr_battery_service:samgr_class { get };
 allow usb_service powermgr:binder { call };
 
 # avc: denied { get } for service=5110 sid=u:r:usb_service:s0 scontext=u:r:usb_service:s0 tcontext=u:object_r:sa_hdf_ext_devmgr:s0 tclass=samgr_class permissive=0
-allow usb_service sa_hdf_ext_devmgr:binder { get };
+allow usb_service sa_hdf_ext_devmgr:samgr_class { get };
 
 # avc: denied { call } for service=1823 comm="/system/bin/sa_main" scontext=u:r:usb_service:s0 tcontext=u:r:hdf_ext_devmgr:s0 tclass=binder permissive=0
 allow usb_service hdf_ext_devmgr:binder { call };
