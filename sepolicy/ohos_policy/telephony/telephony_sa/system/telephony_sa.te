@@ -92,6 +92,8 @@ allow telephony_sa sys_prod_file:dir { getattr read open };
 # avc: denied { read } for pid=1090, comm="/system/bin/sa_main"  path="/system/variant/phone/china/etc/cell_broadcast/certificate/cmcc" dev="overlay" ino=9125 scontext=u:r:telephony_sa:s0 tcontext=u:object_r:system_file:s0 tclass=dir permissive=0
 # avc: denied { open } for pid=1090, comm="/system/bin/sa_main"  path="/system/variant/phone/china/etc/cell_broadcast/certificate/cmcc" dev="overlay" ino=9125 scontext=u:r:telephony_sa:s0 tcontext=u:object_r:system_file:s0 tclass=dir permissive=0
 allow telephony_sa system_file:dir { getattr read open };
+# avc: denied  { get } for service=1601 sid=u:r:telephony_sa:s0 scontext=u:r:telephony_sa:s0 tcontext=u:object_r:sa_enterprise_device_manager_service:s0 tclass=samgr_class permissive=0
+allow telephony_sa sa_enterprise_device_manager_service:samgr_class get;
 allow telephony_sa time_service:binder call;
 allow telephony_sa vendor_etc_file:dir search;
 allow telephony_sa sa_telecom_tel_call_manager:samgr_class get;
