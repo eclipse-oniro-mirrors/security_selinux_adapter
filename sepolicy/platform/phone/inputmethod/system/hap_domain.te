@@ -1,0 +1,21 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# avc: denied { search } for pid=11305, comm="/system/bin/appspawn"  name="/app/el2/100/base/+extension-entry-EntryInputMethodExtAbility+com.example.testImeSandBox" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=38141 scontext=o:r:normal_hap:s0:x244,x334,x512,x868,x1024 tcontext=u:object_r:input_sandbox_data_file:s0 tclass=dir permissive=0
+# avc: denied { open } for pid=12620, comm="/system/bin/appspawn"  path="/mnt/user/100/nosharefs/appdata/el2/base/+extension-entry-EntryInputMethodExtAbility+com.example.testImeSandBox/haps/entry/files/mainFile.txt" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=56667 scontext=o:r:normal_hap:s0:x251,x334,x512,x868,x1024 tcontext=o:object_r:input_sandbox_data_file:s0:x250,x334,x512,x868,x1024 tclass=file permissive=0
+# avc: denied { read } for pid=14723, comm="/system/bin/appspawn"  path="/mnt/user/100/nosharefs/appdata/el2/base/+extension-entry-EntryInputMethodExtAbility+com.example.testImeSandBox/haps/entry/files/mainFile.txt" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=56667 scontext=o:r:normal_hap:s0:x251,x334,x512,x868,x1024 tcontext=o:object_r:input_sandbox_data_file:s0:x250,x334,x512,x868,x1024 tclass=file permissive=0
+# avc: denied { write } for pid=15542, comm="/system/bin/appspawn"  path="/mnt/user/100/nosharefs/appdata/el2/base/+extension-entry-EntryInputMethodExtAbility+com.example.testImeSandBox/haps/entry/files/mainFile.txt" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=56667 scontext=o:r:normal_hap:s0:x251,x334,x512,x868,x1024 tcontext=o:object_r:input_sandbox_data_file:s0:x250,x334,x512,x868,x1024 tclass=file permissive=0
+
+allow hap_domain input_sandbox_data_file:dir { search };
+
+allow hap_domain input_sandbox_data_file:file { open read write };
