@@ -614,7 +614,9 @@ allow domain process_etc_file:file { getattr map read open };
 # avc: denied { read } for pid=1, comm="/bin/init"  path="/data/service/el1/startup/appspawn" dev="/dev/block/platform/ee500000.ufs/by-name/userdata" ino=45512 scontext=u:r:init:s0 tcontext=u:object_r:data_spawn_shm:s0 tclass=dir permissive=1
 # avc: denied { relabelto } for pid=1, comm="/bin/init"  name="/service/el1/startup/appspawn" dev="/dev/block/platform/ee500000.ufs/by-name/userdata" ino=45512 scontext=u:r:init:s0 tcontext=u:object_r:data_spawn_shm:s0 tclass=dir permissive=1
 # avc: denied { setattr } for pid=1, comm="/bin/init"  name="/service/el1/startup/appspawn" dev="/dev/block/platform/ee500000.ufs/by-name/userdata" ino=45512 scontext=u:r:init:s0 tcontext=u:object_r:data_spawn_shm:s0 tclass=dir permissive=1
-allow init data_spawn_shm:dir { open read relabelto setattr };
+# avc: denied { getattr } for pid=1, comm="/bin/init"  path="/data/service/el1/startup/appspawn" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=4149 scontext=u:r:init:s0 tcontext=u:object_r:data_spawn_shm:s0 tclass=dir permissive=0
+allow init data_spawn_shm:dir { open read relabelto setattr getattr };
+
 # avc: denied { getattr open read relabelto setattr } for pid=1, comm="/bin/init" path="/data/log/hiprofiler" scontext=u:r:init:s0 tcontext=u:object_r:hiprofiler_file:s0 tclass=dir permissive=1
 allow init hiprofiler_file:dir { getattr open read relabelto setattr };
 # avc: denied { deep_sleep_snap } for pid=1, comm="/bin/init"  scontext=u:r:init:s0 tcontext=u:r:init:s0 tclass=hmcap permissive=0

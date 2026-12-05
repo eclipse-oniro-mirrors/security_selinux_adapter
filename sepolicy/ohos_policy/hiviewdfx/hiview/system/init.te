@@ -18,7 +18,9 @@ allow init dev_bbox:chr_file { setattr ioctl };
 #avc:  denied  { add_name } for  pid=1594 comm="init" name="temp" scontext=u:r:init:s0 tcontext=u:object_r:hiview_file:s0 tclass=dir permissive=0
 #avc:  denied  { create } for  pid=1594 comm="init" name="temp" scontext=u:r:init:s0 tcontext=u:object_r:hiview_file:s0 tclass=dir permissive=0
 allow init hiview_file:dir { write add_name create getattr relabelfrom };
-allow init hiview_sys_def_file:dir { write add_name create setattr relabelto read open search };
+
+#avc:  denied  { getattr } for  pid=624, comm="/bin/init"  path="/data/system/hiview/unzip_configs/sys_event_def" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=1214 scontext=u:r:init:s0 tcontext=u:object_r:hiview_sys_def_file:s0 tclass=dir permissive=0
+allow init hiview_sys_def_file:dir { write add_name create setattr relabelto read open search getattr };
 
 #avc:  denied  { setattr } for pid=899 comm="init" name="userlist" dev="sysfs" scontext=u:r:init:s0 tcontext=u:object_r:sysfs_hungtask_userlist:s0 tclass=file permissive=0
 allow init sysfs_hungtask_userlist:file { setattr };
