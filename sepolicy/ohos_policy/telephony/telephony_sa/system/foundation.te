@@ -41,3 +41,4 @@ allow foundation sa_accessibleabilityms:samgr_class { get };
 
 # avc: denied  { get } for service=1601 sid=u:r:foundation:s0 scontext=u:r:foundation:s0 tcontext=u:object_r:sa_enterprise_device_manager_service:s0 tclass=samgr_class permissive=0
 allow foundation sa_enterprise_device_manager_service:samgr_class get;
+
