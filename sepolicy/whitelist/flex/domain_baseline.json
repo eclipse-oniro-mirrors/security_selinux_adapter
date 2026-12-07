@@ -136,7 +136,12 @@
             "distributeddata",
             "av_codec_service",
             "distributedfile",
-            "midi_server"
+            "midi_server",
+            "ohos_object_editor_service",
+            "disk_manager",
+            "histogram_sa",
+            "storage_space_manager",
+            "dcas_service"
         ],
         "rgm_violator_sadomain": [],
         "hap_domain": [
