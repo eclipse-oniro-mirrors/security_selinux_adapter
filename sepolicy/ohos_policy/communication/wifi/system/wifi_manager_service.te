@@ -291,3 +291,4 @@ allow wifi_manager_service wifi_manager_service:rawip_socket { create setopt wri
 
 # avc: denied { transfer } for pid=1473, comm="/system/bin/sa_main"  scontext=u:r:wifi_manager_service:s0 tcontext=u:r:cloudfiledaemon:s0 tclass=binder permissive=1
 allow wifi_manager_service cloudfiledaemon:binder { transfer };
+allow wifi_manager_service foundation:fd { use };
