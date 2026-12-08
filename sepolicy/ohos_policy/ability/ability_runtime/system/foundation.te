@@ -150,6 +150,9 @@ allow foundation nwebspawn:unix_stream_socket { connectto };
 allow foundation checkpoint:file { open ioctl read write };
 allowxperm foundation checkpoint:file ioctl { 0xe000 0xe004 0xe007 0xe008 0xe00c};
 
+# avc: denied { get } for service=66532 sid=u:r:foundation:s0 scontext=u:r:foundation:s0 tcontext=u:object_r:sa_secure_access_fence:s0 tclass=samgr_class permissive=0
+allow foundation sa_secure_access_fence:samgr_class { get };
+
 # avc: denied { call } for pid=12707, comm="/system/bin/sa_main"  scontext=u:r:foundation:s0 tcontext=u:r:aimgr:s0 tclass=binder permissive=0
 allow foundation aimgr:binder { call };
 
