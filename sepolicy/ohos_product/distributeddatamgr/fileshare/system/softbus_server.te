@@ -1,0 +1,29 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+allow softbus_server chip_prod_file:dir { search };
+allow softbus_server sys_prod_file:dir { search };
+allow softbus_server file_share_service:binder { call };
+allow softbus_server data_service_el1_file:file { getattr };
+allow softbus_server sysfs_devices_system_cpu:file { getattr };
+allow softbus_server sysfs_devices_system_cpu:file { open };
+allow softbus_server sysfs_devices_system_cpu:file { read };
+allow softbus_server data_service_el1_file:file { ioctl };
+allow softbus_server data_service_el1_file:file { lock };
+allowxperm softbus_server data_service_el1_file:file ioctl 0xf50c;
+allow softbus_server data_service_el1_file:dir { read };
+allow softbus_server data_service_el1_file:dir { remove_name };
+allow softbus_server data_service_el1_file:dir { setattr };
+allow softbus_server data_service_el1_file:file { ioctl };
+allow softbus_server dev_kmsg_file:chr_file { write };
+allowxperm softbus_server data_service_el1_file:file ioctl 0x5413;
