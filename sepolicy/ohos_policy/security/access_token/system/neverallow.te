@@ -16,8 +16,8 @@ neverallow storage_daemon accesstoken_data_file:dir ~{ getattr read open search 
 neverallow { domain -storage_daemon -accesstoken_service -init -privacy_service -accesstoken_data_file_violator_file -security_guard updater_only(`-updater') } accesstoken_data_file:file *;
 neverallow storage_daemon accesstoken_data_file:file ~{ getattr };
 
-neverallow accesstoken_service accesstoken_data_file:dir ~{ create search add_name open read write remove_name ioctl getattr };
-neverallow accesstoken_service accesstoken_data_file:file ~{ open read getattr ioctl lock write create unlink map setattr };
+neverallow accesstoken_service accesstoken_data_file:dir ~{ create search add_name open read write remove_name ioctl getattr rename rmdir reparent };
+neverallow accesstoken_service accesstoken_data_file:file ~{ open read getattr ioctl lock write create unlink map setattr append rename };
 
 neverallow init accesstoken_data_file:dir ~{ create add_name remove_name write getattr open read relabelto setattr search rmdir };
 neverallow init accesstoken_data_file:file ~{ create read write getattr setattr relabelto open lock unlink rename };
