@@ -150,3 +150,6 @@ allow subfoundation hdf_ext_devmgr:fd { use };
 
 # avc:  denied  { get } for service=3303 sid=u:r:subfoundation:s0 scontext=u:r:subfoundation:s0 tcontext=u:object_r:sa_powermgr_thermal_service:s0 tclass=samgr_class permissive=1
 allow subfoundation sa_powermgr_thermal_service:samgr_class { get };
+
+# avc: denied { get } for service=183 sid=u:r:subfoundation:s0 scontext=u:r:subfoundation:s0 tcontext=u:object_r:sa_uri_permission_mgr_service:s0 tclass=samgr_class permissive=1
+allow subfoundation sa_uri_permission_mgr_service:samgr_class { get };
