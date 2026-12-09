@@ -91,7 +91,7 @@ ohos_shared_library("librestorecon") {
   version_script = "framework/policycoreutils/librestorecon.map"
   deps = [ ":libselinux_klog_static" ]
   external_deps = [
-    "FreeBSD:libfreebsd_static",
+    "FreeBSD:libfreebsd",
     "hilog:libhilog",
     "selinux:libselinux",
   ]
