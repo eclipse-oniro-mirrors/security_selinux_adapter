@@ -285,7 +285,10 @@ allow init dev_char_file:dir { getattr open read relabelto setattr };
 allow init dev_console_file:chr_file { getattr ioctl open read write };
 allow init dev_file:dir { add_name create getattr mounton open read relabelfrom relabelto write };
 allow init dev_file:lnk_file { create };
-allow init dev_fscklogs_file:dir { open read relabelto search setattr };
+
+# avc: denied { getattr } for pid=1, comm="/bin/init"  path="/dev/fscklogs" dev="" ino=941 scontext=u:r:init:s0 tcontext=u:object_r:dev_fscklogs_file:s0 tclass=dir permissive=0
+allow init dev_fscklogs_file:dir { open read relabelto search setattr getattr };
+
 allow init dev_fuse_file:chr_file { setattr };
 allow init dev_graphics_file:chr_file { setattr };
 allow init dev_graphics_file:dir { search };
