@@ -12,3 +12,6 @@
 # limitations under the License.
 
 allow foundation asset_service:binder { call transfer };
+
+# avc: denied { get } for service=8100 sid=u:r:foundation:s0 scontext=u:r:foundation:s0 tcontext=u:object_r:sa_asset_service:s0 tclass=samgr_class permissive=0
+allow foundation sa_asset_service:samgr_class { get };
