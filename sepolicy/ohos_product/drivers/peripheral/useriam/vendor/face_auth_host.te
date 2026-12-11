@@ -1,0 +1,42 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# TEE CA: tee_client needs ca_daemon service (id 8001) to reach TEE
+allow face_auth_host sa_ca_daemon_service:samgr_class { get };
+
+typeattribute face_auth_host tee_ca_client;
+allow face_auth_host tee_ca_daemon_server:binder { call transfer };
+allow face_auth_host dev_ashmem_file:chr_file { open };
+allow face_auth_host tee_ca_daemon_server:fd { use };
+
+# camera: tee face executor talks to camera_service for preview/capture
+allow face_auth_host hdf_camera_service:hdf_devmgr_class { get };
+allow face_auth_host hdf_allocator_service:hdf_devmgr_class { get };
+allow face_auth_host camera_host:binder { call transfer };
+allow camera_host face_auth_host:binder { call transfer };
+allow face_auth_host allocator_host:fd { use };
+allow face_auth_host allocator_host:binder { call };
+allow face_auth_host dev_dri_file:dir { search };
+allow face_auth_host dev_dri_file:chr_file { ioctl open read write };
+allowxperm face_auth_host dev_dri_file:chr_file ioctl { 0x64b2 0x642d 0x641f 0x642e 0x64b4 };
+allow face_auth_host render_service:binder { call };
+allow face_auth_host dev_ashmem_file:chr_file { open write append getattr ioctl read lock map };
+allow face_auth_host self:unix_dgram_socket { getopt setopt };
+allow face_auth_host hiview:unix_dgram_socket sendto;
+allow face_auth_host sysfs_devices_system_cpu:file { read getattr open };
+allow face_auth_host persist_param:file read;
+allow face_auth_host data_file:dir { search };
+
+# TEE: cadaemon client path (same as user_auth_host)
+allow face_auth_host tee_ta_sec_file:dir { search };
+allow face_auth_host tee_ta_sec_file:file { open read getattr };
