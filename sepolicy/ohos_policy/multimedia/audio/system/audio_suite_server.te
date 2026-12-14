@@ -120,13 +120,11 @@ allow audio_suite_server dev_unix_socket:dir { search };
 allow audio_suite_server sysfs_devices_system_cpu:file { getattr open read };
 
 # avc: denied { call } for pid=31217, comm="/system/bin/sa_main"  scontext=u:r:audio_suite_server:s0 tcontext=u:r:audio_host:s0 tclass=binder permissive=0
-allow audio_suite_server audio_host:binder { call };
-
 # avc: denied { transfer } for pid=1677, comm="/vendor/bin/hdf_devhost"  scontext=u:r:audio_host:s0 tcontext=u:r:audio_suite_server:s0 tclass=binder permissive=0
-allow audio_host audio_suite_server:binder { transfer };
+binder_call(audio_suite_server, audio_host);
 
 # avc: denied { use } for pid=29304, comm="/system/bin/sa_main"  path="/dev/ashmem" dev="" ino=1 scontext=u:r:system_basic_hap:s0 tcontext=u:r:audio_suite_server:s0 tclass=fd permissive=0
-allow system_basic_hap_attr audio_suite_server:fd { use };
+allow hap_domain audio_suite_server:fd { use };
 
 # avc: denied { get } for service=effect_model_service sid=u:r:audio_suite_server:s0 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:hdf_effect_model_service:s0 tclass=hdf_devmgr_class permissive=0
 allow audio_suite_server hdf_effect_model_service:hdf_devmgr_class { get };
