@@ -12,9 +12,9 @@
 # limitations under the License.
 
 type subspawn, domain, native_system_domain, cap_violator_setuid, cap_violator_setgid,
-    cap_violator_kill, violator_execute_data_file_attr;
+    violator_execute_data_file_attr;
 type subspawn_exec, system_file_attr, exec_attr, file_attr;
 
 type subspawn_socket, data_service_file_attr, data_file_attr, file_attr, system_sock_domain;
 
-neverallow subspawn self:capability ~{ setuid setgid kill };
+neverallow subspawn self:capability ~{ setuid setgid };
