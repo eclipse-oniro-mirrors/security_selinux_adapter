@@ -137,3 +137,6 @@ allow audio_suite_server dev_ashmem_file:chr_file { open };
 # avc: denied { open } for pid=29304, comm="/system/bin/sa_main"  path="/dev/__parameters__/u:object_r:sys_param:s0" dev="" ino=379 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:sys_param:s0 tclass=file permissive=0
 # avc: denied { map } for pid=20511, comm="/system/bin/sa_main"  path="/dev/__parameters__/u:object_r:sys_param:s0" dev="" ino=379 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:sys_param:s0 tclass=file permissive=0
 allow audio_suite_server sys_param:file { read open map };
+
+avc: denied { read } for pid=14917, comm="/system/bin/sa_main" path="/data/storage/el2/base/haps/entry/cache/msresggAGJN" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=50856 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:system_basic_hap_data_file:s0 tclass=file permissive=0
+allow audio_suite_server hap_file_attr:file { read };
