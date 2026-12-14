@@ -93,7 +93,8 @@ allow audio_suite_server persist_param:parameter_service { set };
 #avc: denied { search } for pid=9764, comm="/system/bin/sa_main"  name="/service/el2" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=1359 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:data_service_el2_file:s0 tclass=dir permissive=1
 #avc: denied { write add_name } for pid=15667, comm="/system/bin/sa_main"  name="/service/el2/public/audio_suite" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=44844 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:data_service_el2_file:s0 tclass=dir permissive=0
 #avc: denied { remove_name } for pid=18278, comm="/system/bin/sa_main"  name="/service/el2/public/audio_suite" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=81901 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:data_service_el2_file:s0 tclass=dir permissive=0
-allow audio_suite_server data_service_el2_file:dir { search write add_name remove_name };
+avc: denied { create } for pid=14148, comm="/system/bin/sa_main"  name="/service/el2/public/audio_suite/algorithm_res/metronome/default" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=67707 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:data_service_el2_file:s0 tclass=dir permissive=0
+allow audio_suite_server data_service_el2_file:dir { search write add_name remove_name create };
 
 #avc: denied { create } for pid=14850, comm="/system/bin/sa_main"  name="/service/el2/public/audio_suite/download_pending_tasks.xml" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=78542 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:data_service_el2_file:s0 tclass=file permissive=0
 #avc: denied { write } for pid=13226, comm="/system/bin/sa_main"  path="/data/service/el2/public/audio_suite/download_pending_tasks.xml" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=80254 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:data_service_el2_file:s0 tclass=file permissive=0
@@ -135,4 +136,4 @@ allow audio_suite_server dev_ashmem_file:chr_file { open };
 # avc: denied { read } for pid=16257, comm="/system/bin/sa_main"  path="/dev/__parameters__/u:object_r:sys_param:s0" dev="" ino=379 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:sys_param:s0 tclass=file permissive=0
 # avc: denied { open } for pid=29304, comm="/system/bin/sa_main"  path="/dev/__parameters__/u:object_r:sys_param:s0" dev="" ino=379 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:sys_param:s0 tclass=file permissive=0
 # avc: denied { map } for pid=20511, comm="/system/bin/sa_main"  path="/dev/__parameters__/u:object_r:sys_param:s0" dev="" ino=379 scontext=u:r:audio_suite_server:s0 tcontext=u:object_r:sys_param:s0 tclass=file permissive=0
-allow audio_suite_server sys_param:file { map open read };
+allow audio_suite_server sys_param:file { read open map };
