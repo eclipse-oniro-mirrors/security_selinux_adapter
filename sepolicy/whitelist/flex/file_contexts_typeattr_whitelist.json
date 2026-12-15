@@ -74,6 +74,7 @@
                     "/vendor/etc/vulkan(/.*)?",
                     "/vendor/etc/power_config/power_mode_config.xml",
                     "/vendor/etc/ressched(/.*)?",
+                    "/vendor/etc/soc_perf(/.*)?",
                     "/vendor/etc/passthrough/teeos(/.*)?",
                     "/vendor/etc/passthrough/teeos/ta(/.*)?",
                     "/vendor/etc/passthrough/teeos/dynamic_srv(/.*)?",
@@ -117,7 +118,8 @@
             "path": "/sys_prod/etc",
             "permissive_list": {
                 "user": [
-                    "/sys_prod/etc/ressched(/.*)?"
+                    "/sys_prod/etc/ressched(/.*)?",
+                    "/sys_prod/etc/soc_perf(/.*)?"
                 ],
                 "developer": []
             }
