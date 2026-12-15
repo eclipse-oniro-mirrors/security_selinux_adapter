@@ -1,0 +1,30 @@
+# Copyright (c) 2026 Hunan OpenValley Digital Industry Development Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+ohos_only(`
+    # The input service reads HDF event nodes and controls the HDF device manager.
+    allow multimodalinput dev_hdf_file:chr_file { getattr ioctl open read write };
+    allowxperm multimodalinput dev_hdf_file:chr_file ioctl { 0x6201-0x6206 };
+    allow multimodalinput dev_mgr_file:chr_file { getattr ioctl open read write };
+    allowxperm multimodalinput dev_mgr_file:chr_file ioctl { 0x6201-0x6206 };
+    allow multimodalinput dev_hdf_input:chr_file { getattr ioctl open read setattr write };
+    allowxperm multimodalinput dev_hdf_input:chr_file ioctl { 0x6201-0x6206 };
+    allow multimodalinput dev_hdf_kevent:chr_file { getattr ioctl open read write };
+    allowxperm multimodalinput dev_hdf_kevent:chr_file ioctl { 0x6201-0x6206 };
+    allow multimodalinput dev_at_file:chr_file { ioctl };
+    allowxperm multimodalinput dev_at_file:chr_file ioctl { 0x5413 0x6203 };
+
+    # The event dispatch thread adjusts its scheduling priority.
+    typeattribute multimodalinput cap_violator_sysnice;
+    allow multimodalinput self:capability { sys_nice };
+')
