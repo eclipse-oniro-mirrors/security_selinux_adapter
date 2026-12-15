@@ -171,6 +171,10 @@ ohos_unittest("parameter_static_unittest") {
 }
 
 ohos_unittest("selinux_common_unittest") {
+  sanitize = {
+    cfi = true
+    cfi_cross_dso = true
+  }
   subsystem_name = "accesscontrol"
   part_name = "selinux_adapter"
   module_out_path = part_name + "/" + part_name

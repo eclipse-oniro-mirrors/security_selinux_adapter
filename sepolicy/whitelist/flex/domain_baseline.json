@@ -147,6 +147,7 @@
             "disk_manager",
             "histogram_sa",
             "storage_space_manager",
+            "dcas_service",
             "compatibility_config_center"
         ],
         "rgm_violator_sadomain": [],
