@@ -1,0 +1,15 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+ 
+# avc: denied { rename } for pid=11442, comm="/system/bin/appspawn"  name="/share/lnk_file_test/a" dev="/dev/block/vol-511-14" ino=4577 scontext=u:r:filemanager_hap:s0 tcontext=u:object_r:mnt_external_file:s0 tclass=lnk_file permissive=0
+neverallow filemanager_hap ~{ domain develop_domain tmpfs_data_file dev_file proc_attr tmpfs system_bin_file toybox_exec data_user_file hmdfs hap_domain rootfs lib_file system_lib_file vendor_lib_file sysfs_attr etc_file ohos_only(`sml_block_file') hap_domain_lnk_file_operation_viloator developer_only(`hnp_file_attr hnp_file private_hnp_file') hnp_file_attr_violator mnt_external_file}:lnk_file *;
