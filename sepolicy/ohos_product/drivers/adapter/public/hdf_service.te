@@ -11,8 +11,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-ohos_only(`
-    type hdf_audio_ddk_service, hdf_service_attr;
-    type hdf_blockstorage_ddk_service, hdf_service_attr;
-    type hdf_network_ddk_service, hdf_service_attr;
-')
+type hdf_audio_ddk_service, hdf_service_attr;
+type hdf_blockstorage_ddk_service, hdf_service_attr;
+type hdf_network_ddk_service, hdf_service_attr;
