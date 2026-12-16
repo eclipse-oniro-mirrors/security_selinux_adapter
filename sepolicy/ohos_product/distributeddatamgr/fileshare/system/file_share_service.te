@@ -1,0 +1,65 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+allow file_share_service sa_accountmgr:samgr_class { get };
+allow file_share_service sa_distributeddata_service:samgr_class { get };
+ohos_only(`
+    allow file_share_service sa_file_share_service:samgr_class { add add_remote };
+')
+allow file_share_service sa_foundation_abilityms:samgr_class { get };
+allow file_share_service sa_foundation_devicemanager_service:samgr_class { get };
+allow file_share_service sa_softbus_service:samgr_class { get };
+allow file_share_service file_share_service:unix_dgram_socket { getopt setopt };
+allow file_share_service device_manager:binder { call };
+allow file_share_service device_manager:binder { transfer };
+allow file_share_service dev_unix_socket:dir { search };
+ohos_only(`
+    allow file_share_service file_share_service:capability { sys_nice net_raw };
+')
+allow file_share_service mimetype_file:file { getattr };
+allow file_share_service mimetype_file:file { open };
+allow file_share_service mimetype_file:file { read };
+allow file_share_service persist_sys_param:file { map };
+allow file_share_service persist_sys_param:file { read };
+allow file_share_service persist_sys_param:file { read open };
+allow file_share_service persist_param:file { read };
+allow file_share_service softbus_server:binder { call transfer };
+allow file_share_service data_file:dir { getattr };
+allow file_share_service data_file:dir { search };
+allow file_share_service system_basic_hap:binder { call };
+allow file_share_service data_service_file:dir { getattr search };
+allow file_share_service data_service_el2_file:dir { getattr search create write open read add_name };
+allow file_share_service hmdfs:dir { search add_name write remove_name };
+allow file_share_service data_service_el2_hmdfs:dir { search };
+allow file_share_service data_user_file:dir { search getattr write add_name remove_name };
+allow file_share_service hmdfs:file { getattr create open write read unlink };
+allow file_share_service data_user_file:file { getattr create unlink write };
+allow file_share_service system_core_hap:binder { call };
+allow file_share_service medialibrary_hap:binder { call };
+allow file_share_service medialibrary_hap:fd { use };
+allow file_share_service distributeddata:binder { call };
+allow file_share_service softbus_server:fd { use };
+allow file_share_service softbus_server:tcp_socket { read write setopt shutdown };
+allow file_share_service accountmgr:binder { call };
+allow file_share_service foundation:binder { call transfer };
+allow file_share_service file_share_service:tcp_socket { bind connect create getattr getopt listen setopt shutdown write accept read };
+allow file_share_service file_share_service:udp_socket { create ioctl };
+allow file_share_service node:tcp_socket { node_bind };
+allow file_share_service port:tcp_socket { name_connect };
+allow file_share_service softbus_server:tcp_socket { setopt shutdown };
+allow file_share_service sysfs_devices_system_cpu:dir { open read };
+allow file_share_service sysfs_devices_system_cpu:file { open read getattr };
+allowxperm file_share_service file_share_service:udp_socket ioctl { 0x8912 0x8913 0x8915 0x891b };
+allow file_share_service dev_at_file:chr_file { ioctl };
+allowxperm file_share_service dev_at_file:chr_file ioctl 0x4102;
+allow file_share_service dev_kmsg_file:chr_file { open write };

@@ -321,7 +321,7 @@ neverallow { domain -violator_cap_linux_immutable } self:{ capability cap_userns
 neverallow { domain -wifi_manager_service -netsysnative -cap_violator_netbindservice } self:{ capability cap_userns } net_bind_service;
 neverallow { domain -violator_cap_net_broadcast } self:{ capability cap_userns } net_broadcast;
 neverallow { domain -init -appspawn -nativespawn -chipset_init -ueventd -wifi_hal_service -wifi_manager_service -softbus_server -netsysnative -storage_daemon -udevd -blue_host -netmanager -riladapter_host -bluetooth_service -cap_violator_netadmin -wifi_host -ethernet_host -resource_schedule_executor -rgm_violator_ohos_capability_netadmin } self:{ capability cap_userns } net_admin;
-neverallow { domain -wifi_hal_service -wifi_manager_service -netmanager -netsysnative -cap_violator_netraw -distributedfiledaemon -wifi_host -ethernet_host -rgm_violator_ohos_capability_netraw } self:{ capability cap_userns } net_raw;
+neverallow { domain -wifi_hal_service -wifi_manager_service -netmanager ohos_only(`-file_share_service ') -netsysnative -cap_violator_netraw -distributedfiledaemon -wifi_host -ethernet_host -rgm_violator_ohos_capability_netraw } self:{ capability cap_userns } net_raw;
 neverallow { domain -hiperf } self:{ capability cap_userns } ipc_lock;
 neverallow * self:{ capability cap_userns } ipc_owner;
 neverallow { domain -cap_violator_sysmodule } self:{ capability cap_userns } sys_module;
@@ -332,7 +332,7 @@ neverallow { domain -appspawn -hiview -hidumper_service -memmgrservice -storage_
 neverallow * self:{ capability cap_userns } sys_pacct;
 neverallow { domain -kernel -init -chipset_init -storage_daemon -installs -appspawn -nwebspawn -nativespawn -cjappspawn -netsysnative -file_guard_server -clouddiskservice debug_only(`-hiprofiler_plugins -hiebpf') updater_only(`-updater') -rgm_violator_ohos_capability_sysadmin -rgm_violator_cap_sysadmin -cap_violator_sysadmin -module_update_service -prerogative_app -backup_sa -claw_sandbox_loader } self:{ capability cap_userns } sys_admin;
 neverallow { domain -init -chipset_init -violator_domain_sys_boot } self:{ capability cap_userns } sys_boot;
-neverallow { domain -render_service -cap_violator_sysnice -composer_host -a2dp_host -resource_schedule_executor -appspawn -blue_host -audio_server -daudio_host -rgm_violator_ohos_capability_sys_nice } self:{ capability cap_userns } sys_nice;
+neverallow { domain -render_service -cap_violator_sysnice -composer_host -a2dp_host ohos_only(`-file_share_service ') -resource_schedule_executor -appspawn -blue_host -audio_server -daudio_host -rgm_violator_ohos_capability_sys_nice } self:{ capability cap_userns } sys_nice;
 neverallow { domain -init -chipset_init -memmgrservice -netsysnative -cap_violator_resource debug_only(`-hiebpf') } self:{ capability cap_userns } sys_resource;
 neverallow { domain -time_service -cap_violator_systime updater_only(`-updater') } self:{ capability cap_userns } sys_time;
 neverallow { domain -violator_cap_sys_tty_config } self:{ capability cap_userns } sys_tty_config;
