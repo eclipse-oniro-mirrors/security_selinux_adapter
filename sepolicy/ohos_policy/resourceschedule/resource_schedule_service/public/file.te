@@ -14,7 +14,5 @@
 type tracefs_trace_marker_file, fs_attr;
 # resource_schedule_service config file
 type sys_prod_ressched_file, sys_prod_file_attr, file_attr;
-type sys_prod_socperf_file, sys_prod_file_attr, file_attr;
 
 type vendor_etc_ressched_file, vendor_file_attr, file_attr;
-type vendor_etc_socperf_file, vendor_file_attr, file_attr;

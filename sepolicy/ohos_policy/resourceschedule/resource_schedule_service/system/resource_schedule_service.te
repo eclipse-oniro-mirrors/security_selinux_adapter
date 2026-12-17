@@ -39,8 +39,6 @@ allow resource_schedule_service vendor_etc_file:dir { search };
 allow resource_schedule_service vendor_etc_file:file { getattr map open read };
 allow resource_schedule_service vendor_etc_ressched_file:dir { search };
 allow resource_schedule_service vendor_etc_ressched_file:file { open read };
-allow resource_schedule_service vendor_etc_socperf_file:dir { search };
-allow resource_schedule_service vendor_etc_socperf_file:file { getattr open read };
 allow resource_schedule_service system_basic_hap_attr:process { setsched };
 allow resource_schedule_service system_usr_file:dir { search map };
 allow resource_schedule_service system_usr_file:file { getattr read };
@@ -177,8 +175,6 @@ allow resource_schedule_service ueventd:file { getattr open read };
 # resource_schedule_service config
 allow resource_schedule_service sys_prod_ressched_file:dir { search };
 allow resource_schedule_service sys_prod_ressched_file:file { getattr open read };
-allow resource_schedule_service sys_prod_socperf_file:dir { search };
-allow resource_schedule_service sys_prod_socperf_file:file { getattr open read };
 
 #for os_account_manager binder
 allow resource_schedule_service accountmgr:binder { transfer };

@@ -74,9 +74,5 @@ allowxperm powermgr sysfs_attr:file ioctl { 0x5413 };
 # avc: denied { create append open read write getattr } for pid=1430, for pid=1536, comm="/system/bin/sa_main" dev="/dev/block/platform/fa500000.ufs/by-name/userdata" ino=2121 scontext=u:r:power_host:s0 tcontext=u:object_r:data_service_el0_thermal:s0 tclass=file permissive=1
 # avc: denied { ioctl } for pid=1535, comm="/system/bin/sa_main" path="data/service/el0/thermal/config/configLevel" dev="/dev/block/platform/fa500000.ufs//by-name/userdata" ino=4812 ioctlcmd=0x5413 scontext=u:r:powermgr:s0  tcontext=u:object_r:data_service_el0_thermal:s0 tclass=file permissive=1
 allow powermgr thermal_el0_data:dir { setattr getattr search add_name create open read write remove_name };
-# rename and unlink are required by FileOperation::WriteFileAtomic(), which persists the linkage
-# snapshot as temp file + fsync + rename. Without them rename(2) returns EACCES/EPERM, the atomic
-# path degrades to a direct write, and remove() of the stale temp file fails too. The dir class
-# already holds add_name/remove_name, so only the file class needs these two.
-allow powermgr thermal_el0_data:file { ioctl create append open read write getattr rename unlink };
+allow powermgr thermal_el0_data:file { ioctl create append open read write getattr };
 allowxperm powermgr thermal_el0_data:file ioctl { 0x5413 };

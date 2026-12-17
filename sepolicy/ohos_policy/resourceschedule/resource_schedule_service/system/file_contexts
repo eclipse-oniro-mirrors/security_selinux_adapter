@@ -13,10 +13,8 @@
 
 # resource_schedule_service config file
 /sys_prod/etc/ressched(/.*)?       u:object_r:sys_prod_ressched_file:s0
-/sys_prod/etc/soc_perf(/.*)?       u:object_r:sys_prod_socperf_file:s0
 
 /vendor/etc/ressched(/.*)?       u:object_r:vendor_etc_ressched_file:s0
-/vendor/etc/soc_perf(/.*)?       u:object_r:vendor_etc_socperf_file:s0
 /data/app/el1/bundle/public(/.*)?       u:object_r:app_el1_bundle_public:s0
 /data/service/el1/public/bundle_usage(/.*)? u:object_r:data_service_el1_public_bundle_usage:s0
 
