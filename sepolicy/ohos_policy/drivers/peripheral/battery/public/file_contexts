@@ -12,3 +12,6 @@
 # limitations under the License.
 
 /data/service/el0/battery(/.*)?                                u:object_r:battery_el0_data:s0
+/dev/hdf_battery                                               u:object_r:dev_hdf_battery:s0
+/dev/hdf_sc8960x      u:object_r:dev_hdf_sc8960x:s0
+/dev/hdf_ump9620_fgu  u:object_r:dev_hdf_ump9620_fgu:s0
