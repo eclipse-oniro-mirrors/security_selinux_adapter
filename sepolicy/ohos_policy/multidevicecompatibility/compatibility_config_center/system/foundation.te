@@ -11,4 +11,5 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+#avc:  denied  { call } for pid=1043 comm="/system/bin/sa_main" scontext=u:r:foundation:s0 tcontext=u:r:compatibility_config_center:s0 tclass=binder permissive=1
 allow foundation compatibility_config_center:binder { call };

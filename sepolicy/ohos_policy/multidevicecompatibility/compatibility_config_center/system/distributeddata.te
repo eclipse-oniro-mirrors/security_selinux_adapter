@@ -11,4 +11,5 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+#avc:  denied  { transfer } for pid=1301 comm="/system/bin/sa_main" scontext=u:r:distributeddata:s0 tcontext=u:r:compatibility_config_center:s0 tclass=binder permissive=1
 allow distributeddata compatibility_config_center:binder { transfer };

@@ -11,4 +11,5 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+#avc:  denied  { read open getattr } for pid=1099 comm="/system/bin/samgr" scontext=u:r:samgr:s0 tcontext=u:r:compatibility_config_center:s0 tclass=file permissive=1
 allow samgr compatibility_config_center:file { read open getattr };

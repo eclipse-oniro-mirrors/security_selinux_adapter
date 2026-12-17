@@ -11,4 +11,5 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+#avc:  denied  { read open map } for pid=2100 comm="param_cmd" scontext=u:r:sh:s0 tcontext=u:object_r:mdc_param:s0 tclass=file permissive=1
 allow domain mdc_param:file { read open map };

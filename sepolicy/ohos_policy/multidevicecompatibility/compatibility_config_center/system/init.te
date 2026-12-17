@@ -11,4 +11,5 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+#avc:  denied  { rlimitinh siginh transition setsched } for pid=1 comm="/system/bin/init" scontext=u:r:init:s0 tcontext=u:r:compatibility_config_center:s0 tclass=process permissive=1
 allow init compatibility_config_center:process { rlimitinh siginh transition setsched };
