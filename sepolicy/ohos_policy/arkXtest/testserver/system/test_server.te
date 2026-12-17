@@ -59,4 +59,16 @@ developer_only(`
 
     # avc: denied { call } for pid=3616, comm="/system/bin/sa_main" scontext=u:r:test_server:s0 tcontext=u:r:netmanager:s0 tclass=binder permissive=0
     allow test_server netmanager:binder { call };
+
+    # avc: denied { search } for pid=unknown, comm="test_server", name="/data/service/el2" dev="/dev/block/by-name/userdata" scontext=u:r:test_server:s0 tcontext=u:object_r:data_service_el2_file:s0 tclass=dir permissive=0
+    allow test_server data_service_el2_file:dir { search };
+
+    # avc: denied { search } for pid=unknown, comm="test_server", name="/data/service/el2/hmdfs" dev="/dev/block/by-name/userdata" scontext=u:r:test_server:s0 tcontext=u:object_r:data_service_el2_hmdfs:s0 tclass=dir permissive=0
+    allow test_server data_service_el2_hmdfs:dir { search };
+
+    # avc: denied { search } for pid=unknown, comm="test_server", name="/data/user" dev="/dev/block/by-name/userdata" scontext=u:r:test_server:s0 tcontext=u:object_r:data_user_file:s0 tclass=dir permissive=0
+    allow test_server data_user_file:dir { search };
+
+    # avc: denied { open read } for pid=unknown, comm="test_server", name="/data/user" dev="/dev/block/by-name/userdata" scontext=u:r:test_server:s0 tcontext=u:object_r:data_user_file:s0 tclass=file permissive=0
+    allow test_server data_user_file:file { open read };
 ')
