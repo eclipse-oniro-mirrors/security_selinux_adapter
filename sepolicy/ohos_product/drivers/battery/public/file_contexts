@@ -1,4 +1,4 @@
-# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Copyright (C) 2026 HiHope Open Source Organization .
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
 # You may obtain a copy of the License at
@@ -11,12 +11,6 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-allow ueventd dev_hdf_battery:chr_file { getattr relabelto setattr unlink };
-
-allow ueventd dev_hdf_sc8960x:chr_file {
-    getattr relabelto setattr unlink
-};
-
-allow ueventd dev_hdf_ump9620_fgu:chr_file {
-    getattr relabelto setattr unlink
-};
+/dev/hdf_battery                                               u:object_r:dev_hdf_battery:s0
+/dev/hdf_sc8960x      u:object_r:dev_hdf_sc8960x:s0
+/dev/hdf_ump9620_fgu  u:object_r:dev_hdf_ump9620_fgu:s0

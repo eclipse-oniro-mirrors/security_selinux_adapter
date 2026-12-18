@@ -12,6 +12,3 @@
 # limitations under the License.
 
 type battery_el0_data, data_service_file_attr, data_file_attr, file_attr;
-type dev_hdf_battery, dev_attr;
-type dev_hdf_sc8960x, dev_attr;
-type dev_hdf_ump9620_fgu, dev_attr;

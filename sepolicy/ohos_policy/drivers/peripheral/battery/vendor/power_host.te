@@ -18,9 +18,6 @@ allow power_host hdf_device_manager:hdf_devmgr_class { get };
 allow power_host hdf_battery_interface_service:hdf_devmgr_class { add };
 allow power_host sa_device_service_manager:samgr_class { get };
 allow power_host dev_kmsg_file:chr_file { write open };
-allow power_host dev_hdf_battery:chr_file { getattr ioctl open read write };
-allowxperm power_host dev_hdf_battery:chr_file ioctl { 0x6201 0x6202 0x6203 0x6204 0x6205 0x6206 };
-
 
 # legacy el0 permissions, restricted to the very specific subdir
 # avc: denied { search write add_name create read open remove_name setattr getattr } for pid=1430, comm="/vendor/bin/hdf_devhost" name="/data/service/el0/battery/" dev="/dev/block/platform/fa500000.ufs/by-name/userdata" ino=2121 scontext=u:r:power_host:s0 tcontext=u:object_r:data_service_el0_battery:s0 tclass=dir permissive=0
