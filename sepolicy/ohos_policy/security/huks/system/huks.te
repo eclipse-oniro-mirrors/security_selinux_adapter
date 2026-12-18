@@ -87,3 +87,6 @@ allow huks_service sa_screenlock_service:samgr_class { get };
 
 # avc:  denied  { call } for pid=977, comm="/system/bin/sa_main" scontext=u:r:huks_service:s0 tcontext=u:r:cert_manager_service:s0 tclass=binder permissive=1
 allow huks_service cert_manager_service:binder { call };
+
+# avc:  denied  { use } for pid=441 comm="OS_IPC_1_476" path="/dev/ashmem" dev="tmpfs" ino=261 scontext=u:r:huks_service:s0 tcontext=u:r:foundation:s0 tclass=fd permissive=0
+allow huks_service foundation:fd { use };
