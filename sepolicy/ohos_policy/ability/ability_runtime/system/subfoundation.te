@@ -134,6 +134,9 @@ allow subfoundation device_manager:binder { call transfer };
 # avc: denied { transfer } for pid=747 comm="OS_FFRT_2_3" scontext=u:r:subfoundation:s0 tcontext=u:r:resource_schedule_service:s0 tclass=binder permissive=1
 allow subfoundation resource_schedule_service:binder { call transfer };
 
+# avc: denied { use } for pid=1269, comm="/system/bin/sa_main" name=anon dev=anon ino=anon ioctlcmd=0x0 scontext=u:r:subfoundation:s0 tcontext=u:r:resource_schedule_service:s0 tclass=fd permissive=1
+allow subfoundation resource_schedule_service:fd { use };
+
 # avc: denied { use } for pid=747 comm="subfoundation" path="/dev/ashmem" dev="tmpfs" ino=384 ioctlcmd=0x7704 scontext=u:r:subfoundation:s0 tcontext=u:r:usb_service:s0 tclass=fd permissive=1
 allow subfoundation usb_service:fd { use };
 
