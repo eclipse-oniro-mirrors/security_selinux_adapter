@@ -99,14 +99,29 @@ developer_only(`
     allow uitest foundation:fd { use };
 
     # avc: denied { search } for pid=10835, comm="uitest", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:uitest:s0 tcontext=u:object_r:hmdfs:s0 tclass=dir permissive=1
-    allow uitest hmdfs:dir { search };
-    # avc: denied { getattr map open read } for pid=10835, comm="uitest", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:uitest:s0 tcontext=u:object_r:hmdfs:s0 tclass=file permissive=1
-    allow uitest hmdfs:file { getattr map open read };
-    # avc: denied { search } for pid=10835, comm="uitest", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:uitest:s0 tcontext=u:object_r:data_user_file:s0 tclass=dir permissive=1
-    allow uitest data_user_file:dir { search };
+    # avc: denied { write add_name } for pid=6358, comm="uitest", scontext=u:r:uitest:s0 tcontext=u:object_r:hmdfs:s0 tclass=dir permissive=0
+    allow uitest hmdfs:dir { search write add_name };
 
+    # avc: denied { getattr map open read } for pid=10835, comm="uitest", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:uitest:s0 tcontext=u:object_r:hmdfs:s0 tclass=file permissive=1
     # avc: denied { execute } for pid=9351, comm="uitest", path="/storage/Users/currentUser/agent.so" scontext=u:r:uitest:s0 tcontext=u:object_r:hmdfs:s0 tclass=file permissive=0
-    allow uitest hmdfs:file { execute };
+    # avc: denied { create } for pid=6358, comm="uitest", scontext=u:r:uitest:s0 tcontext=u:object_r:hmdfs:s0 tclass=file permissive=0
+    # avc: denied { write } for pid=6358, comm="uitest", scontext=u:r:uitest:s0 tcontext=u:object_r:hmdfs:s0 tclass=file permissive=0
+    allow uitest hmdfs:file { getattr map open read execute create write };
+
+    # avc: denied { search } for pid=10835, comm="uitest", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:uitest:s0 tcontext=u:object_r:data_user_file:s0 tclass=dir permissive=1
+    # avc: denied { open } for pid=6358, comm="uitest", scontext=u:r:uitest:s0 tcontext=u:object_r:data_user_file:s0 tclass=dir permissive=0
+    allow uitest data_user_file:dir { search open };
+
     # avc: denied { read } for pid=9381, comm="uitest", path="/data/service/el2/100/hmdfs/account/files/Docs/agent.so" scontext=u:r:uitest:s0 tcontext=u:object_r:data_user_file:s0 tclass=file permissive=0
     allow uitest data_user_file:file { getattr read };
+
+    
+    # avc: denied { call } for pid=6358, comm="uitest", scontext=u:r:uitest:s0 tcontext=u:r:accesstoken_service:s0 tclass=binder permissive=0
+    allow uitest accesstoken_service:binder { call };
+
+    # avc: denied { get } for service=3503 pid=6358 scontext=u:r:uitest:s0 tcontext=u:object_r:sa_accesstoken_manager_service:s0 tclass=samgr_class permissive=0
+    allow uitest sa_accesstoken_manager_service:samgr_class { get };
+
+    # avc: denied { signal } for pid=10385 scontext=u:r:kernel:s0 tcontext=u:r:uitest:s0 tclass=process permissive=0
+    allow kernel uitest:process { signal };
 ')
