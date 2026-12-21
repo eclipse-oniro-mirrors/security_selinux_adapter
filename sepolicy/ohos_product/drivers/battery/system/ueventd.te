@@ -13,12 +13,4 @@
 
 ohos_only(`
     allow ueventd dev_hdf_battery:chr_file { getattr relabelto setattr unlink };
-
-    allow ueventd dev_hdf_sc8960x:chr_file {
-        getattr relabelto setattr unlink
-    };
-
-    allow ueventd dev_hdf_ump9620_fgu:chr_file {
-        getattr relabelto setattr unlink
-    };
 ')

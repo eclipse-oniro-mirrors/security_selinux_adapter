@@ -12,6 +12,8 @@
 # limitations under the License.
 
 ohos_only(`
+    # HDF_WRITE_READ, HDF_READ_DEV_EVENT,
+    # HDF_LISTEN_EVENT_START and HDF_LISTEN_EVENT_EXIT.
     allow power_host dev_hdf_battery:chr_file { getattr ioctl open read write };
-    allowxperm power_host dev_hdf_battery:chr_file ioctl { 0x6201 0x6202 0x6203 0x6204 0x6205 0x6206 };
+    allowxperm power_host dev_hdf_battery:chr_file ioctl { 0x6201 0x6202 0x6203 0x6206 };
 ')

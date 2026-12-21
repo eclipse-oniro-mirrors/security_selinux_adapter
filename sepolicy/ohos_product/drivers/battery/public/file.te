@@ -12,5 +12,3 @@
 # limitations under the License.
 
 type dev_hdf_battery, dev_attr;
-type dev_hdf_sc8960x, dev_attr;
-type dev_hdf_ump9620_fgu, dev_attr;
