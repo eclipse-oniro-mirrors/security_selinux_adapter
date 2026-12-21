@@ -55,6 +55,7 @@
                     "init_svc_param",
                     "input_pointer_device_param",
                     "inputmethod_param",
+                    "mdc_param",
                     "media_library_param",
                     "musl_param",
                     "net_param",
