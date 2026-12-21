@@ -12,19 +12,52 @@
 # limitations under the License.
 
 ohos_only(`
-    # The input service reads HDF event nodes and controls the HDF device manager.
+    # avc: denied { getattr ioctl open read write } scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_file:s0 tclass=chr_file permissive=0
     allow multimodalinput dev_hdf_file:chr_file { getattr ioctl open read write };
+    # avc: denied { ioctl } ioctlcmd=0x6201 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_file:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6202 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_file:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6203 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_file:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6204 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_file:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6205 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_file:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6206 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_file:s0 tclass=chr_file permissive=0
     allowxperm multimodalinput dev_hdf_file:chr_file ioctl { 0x6201-0x6206 };
+
+    # avc: denied { getattr ioctl open read write } scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_mgr_file:s0 tclass=chr_file permissive=0
     allow multimodalinput dev_mgr_file:chr_file { getattr ioctl open read write };
+    # avc: denied { ioctl } ioctlcmd=0x6201 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_mgr_file:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6202 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_mgr_file:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6203 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_mgr_file:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6204 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_mgr_file:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6205 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_mgr_file:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6206 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_mgr_file:s0 tclass=chr_file permissive=0
     allowxperm multimodalinput dev_mgr_file:chr_file ioctl { 0x6201-0x6206 };
+
+    # avc: denied { getattr ioctl open read setattr write } scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_input:s0 tclass=chr_file permissive=0
     allow multimodalinput dev_hdf_input:chr_file { getattr ioctl open read setattr write };
+    # avc: denied { ioctl } ioctlcmd=0x6201 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_input:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6202 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_input:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6203 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_input:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6204 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_input:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6205 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_input:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6206 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_input:s0 tclass=chr_file permissive=0
     allowxperm multimodalinput dev_hdf_input:chr_file ioctl { 0x6201-0x6206 };
+
+    # avc: denied { getattr ioctl open read write } scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_kevent:s0 tclass=chr_file permissive=0
     allow multimodalinput dev_hdf_kevent:chr_file { getattr ioctl open read write };
+    # avc: denied { ioctl } ioctlcmd=0x6201 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_kevent:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6202 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_kevent:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6203 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_kevent:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6204 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_kevent:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6205 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_kevent:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6206 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_hdf_kevent:s0 tclass=chr_file permissive=0
     allowxperm multimodalinput dev_hdf_kevent:chr_file ioctl { 0x6201-0x6206 };
+
+    # avc: denied { ioctl } ioctlcmd=0x5413 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_at_file:s0 tclass=chr_file permissive=0
+    # avc: denied { ioctl } ioctlcmd=0x6203 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:dev_at_file:s0 tclass=chr_file permissive=0
     allow multimodalinput dev_at_file:chr_file { ioctl };
     allowxperm multimodalinput dev_at_file:chr_file ioctl { 0x5413 0x6203 };
 
-    # The event dispatch thread adjusts its scheduling priority.
+    # avc: denied { sys_nice } scontext=u:r:multimodalinput:s0 tcontext=u:r:multimodalinput:s0 tclass=capability permissive=0
     typeattribute multimodalinput cap_violator_sysnice;
     allow multimodalinput self:capability { sys_nice };
 ')
