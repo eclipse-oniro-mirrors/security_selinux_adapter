@@ -13,3 +13,4 @@
 
 allow init data_musl_namespace:dir { write read open setattr add_name relabelto };
 allow init data_musl_namespace:file { write create };
+allow init data_musl_namespace:{ dir fifo_file file lnk_file } { relabelfrom relabelto };
