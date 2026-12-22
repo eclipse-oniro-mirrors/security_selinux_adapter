@@ -136,7 +136,8 @@
             "distributeddata",
             "av_codec_service",
             "distributedfile",
-            "midi_server"
+            "midi_server",
+            "dcas_service"
         ],
         "rgm_violator_sadomain": [],
         "hap_domain": [
