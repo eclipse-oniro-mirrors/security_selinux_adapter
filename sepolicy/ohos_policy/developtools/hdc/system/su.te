@@ -370,5 +370,9 @@ debug_only(`
     allow hdcd su:fd { use };
     #avc: denied { connect write } for pid=696 comm="async-55" scontext=u:r:hdcd:s0 tcontext=u:r:su:s0 tclass=unix_dgram_socket permissive=0
     allow hdcd su:unix_dgram_socket { connect write };
+
+    # model manager service: status callbacks to test clients started from the root shell
+    #avc:  denied  { call } for  pid=3692 comm="OS_FFRT_2_0" scontext=u:r:dcas_service:s0 tcontext=u:r:su:s0 tclass=binder permissive=0
+    allow dcas_service su:binder { call };
 ')
 

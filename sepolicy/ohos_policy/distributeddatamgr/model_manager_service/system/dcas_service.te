@@ -1,0 +1,84 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Directories on the way to the data directory of the service:
+# /data, /data/service/el1, /data/service/el1/public.
+allow dcas_service data_file:dir { search };
+allow dcas_service data_service_el1_file:dir { search };
+
+# Own data directory: models, breakpoint files, install manifest, preference files.
+allow dcas_service dcas_service_file:dir create_dir_perms;
+allow dcas_service dcas_service_file:file create_file_perms;
+allowxperm dcas_service dcas_service_file:file ioctl { 0x5413 };
+
+# Model download over HTTPS, DNS resolution, hilog client socket.
+allow dcas_service port:tcp_socket { name_connect };
+allow dcas_service dcas_service:tcp_socket { create connect getattr setopt read write getopt };
+allow dcas_service dcas_service:udp_socket { create connect getattr read write };
+allow dcas_service dcas_service:unix_dgram_socket { getopt setopt };
+
+# Path to the sockets below /dev/unix/socket: the DNS proxy of netsysnative and the hilog
+# input socket. Without the directory search the service can neither resolve names nor write
+# hilog in Enforcing mode (regression run of 2026-12-23 with the policy of this change).
+# avc:  denied  { search } for comm="dcas_service" name="socket" dev="tmpfs"
+#   scontext=u:r:dcas_service:s0 tcontext=u:object_r:dev_unix_socket:s0 tclass=dir permissive=0
+allow dcas_service dev_unix_socket:dir { search };
+
+# Access token id device: a worker thread of the service issues ioctl 0x5413 on
+# /dev/access_token_id once per process start (seen in the Enforcing regression of 2026-12-23).
+# The platform grants the same two rules to the services that show this denial
+# (foundation.te, distributedfiledaemon.te, acm.te).
+# avc:  denied  { ioctl } for  pid=4911 comm="OS_FFRT_2_0" path="/dev/access_token_id" dev="tmpfs" ino=366 ioctlcmd=0x5413
+#   scontext=u:r:dcas_service:s0 tcontext=u:object_r:dev_at_file:s0 tclass=chr_file permissive=0
+allow dcas_service dev_at_file:chr_file { ioctl };
+allowxperm dcas_service dev_at_file:chr_file ioctl { 0x5413 };
+
+# System abilities used by the service: distributed data service, common event service,
+# Wi-Fi device ability.
+allow dcas_service distributeddata:binder { call transfer };
+allow dcas_service foundation:binder { call transfer };
+allow dcas_service wifi_manager_service:binder { call transfer };
+
+# The account manager runs in its own process and domain: the service asks it for the active
+# OS account ids when it subscribes to common events. Without the rule the query fails in
+# Enforcing mode and the service falls back to the default user.
+# avc:  denied  { call } for  pid=3641 comm="SaInit0"
+#   scontext=u:r:dcas_service:s0 tcontext=u:r:accountmgr:s0 tclass=binder permissive=0
+allow dcas_service accountmgr:binder { call };
+# The answer of the account manager carries a binder object as well.
+# avc:  denied  { transfer } for  pid=791 comm="OS_IPC_5_2146"
+#   scontext=u:r:accountmgr:s0 tcontext=u:r:dcas_service:s0 tclass=binder permissive=0
+allow accountmgr dcas_service:binder { transfer };
+
+# The lookup of the data share feature interface ends with a binder object in the answer of
+# the distributed data service, which it hands over to this domain. Without the rule the
+# answer fails in Enforcing mode and no data share helper can be created.
+# avc:  denied  { transfer } for  pid=784 comm="distributeddata"
+#   scontext=u:r:distributeddata:s0 tcontext=u:r:dcas_service:s0 tclass=binder permissive=0
+allow distributeddata dcas_service:binder { transfer };
+
+# The answer to a query of the data share service (the WLAN auto-download switch) carries the
+# shared memory file descriptor of the result set, which this domain has to be allowed to use.
+# avc:  denied  { use } for  pid=809 comm="OS_IPC_7_2109" path="/dev/ashmem"
+#   scontext=u:r:dcas_service:s0 tcontext=u:r:distributeddata:s0 tclass=fd permissive=0
+allow dcas_service distributeddata:fd { use };
+
+# Registration of the own system ability and lookups of the abilities above.
+allow dcas_service sa_dcas_service:samgr_class { add };
+allow dcas_service sa_distributeddata_service:samgr_class { get };
+allow dcas_service sa_accountmgr:samgr_class { get };
+allow dcas_service sa_foundation_cesfwk_service:samgr_class { get };
+allow dcas_service sa_wifi_device_ability:samgr_class { get };
+
+# Kernel log channel used by hilog (LOG_KMSG).
+allow dcas_service dev_kmsg_file:chr_file { open write };
