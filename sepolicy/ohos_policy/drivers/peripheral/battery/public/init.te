@@ -13,6 +13,7 @@
 
 # avc: denied { relabelto read open setattr search write add_name create getattr} for pid=592, comm="/bin/init" name="/data/service/el0/battery" dev="dev/block/platform/fa500000.ufs/by-name/userdata" ino=34620 scontext=u:r:init:s0 tcontext=u:object_r:data_service_el0_battery:s0 tclass=dir permissive=1
 allow init battery_el0_data:dir { relabelto read open setattr getattr search write add_name create };
+allow init battery_el0_data:{ fifo_file file lnk_file } { relabelfrom relabelto };
 
 # avc: denied { relabelto read open setattr search write add_name create getattr} for pid=592, comm="/bin/init" name="/data/service/el0/battery" dev="dev/block/platform/fa500000.ufs/by-name/userdata" ino=34620 scontext=u:r:chipset_init:s0 tcontext=u:object_r:data_service_el0_battery:s0 tclass=dir permissive=1
 allow chipset_init battery_el0_data:dir { relabelto read open setattr getattr search write add_name create };
