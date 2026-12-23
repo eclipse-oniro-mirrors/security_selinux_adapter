@@ -48,8 +48,8 @@ allow subspawn appspawn:unix_dgram_socket { read write };
 allow appspawn subspawn:unix_dgram_socket { read write };
 
 #avc:  denied  { setgid } for  pid=6731 comm="com.example.myapplication" capability=6  scontext=u:r:subspawn:s0 tcontext=u:r:subspawn:s0 tclass=capability permissive=1
-#avc: denied { setuid kill } scontext=u:r:subspawn:s0 tcontext=u:r:subspawn:s0 tclass=capability
-allow subspawn subspawn:capability { setuid setgid kill };
+#avc: denied { setuid } scontext=u:r:subspawn:s0 tcontext=u:r:subspawn:s0 tclass=capability
+allow subspawn subspawn:capability { setuid setgid };
 
 #avc:  denied  { fork } for  pid=6729 comm="subspawn_10013" scontext=u:r:subspawn:s0 tcontext=u:r:subspawn:s0 tclass=process permissive=1
 #avc:  denied  { setcurrent } for  pid=6731 comm="com.example.myapplication" scontext=u:r:subspawn:s0 tcontext=u:r:subspawn:s0 tclass=process permissive=1
@@ -69,8 +69,8 @@ allow subspawn selinuxfs:file { open read write };
 #avc: denied { create bind listen getopt setopt } scontext=u:r:appspawn:s0 tcontext=u:r:appspawn:s0 tclass=unix_stream_socket
 allow appspawn self:unix_stream_socket { create bind listen getopt setopt };
 
-# avc:  denied  { setsockcreate } for  pid=8797 comm="appspawn-mt" scontext=u:r:appspawn:s0 tcontext=u:r:appspawn:s0 tclass=process permissive=1
-allow appspawn self:process setsockcreate;
+# avc:  denied  { setsockcreate setexec } for  pid=8797 comm="appspawn-mt" scontext=u:r:appspawn:s0 tcontext=u:r:appspawn:s0 tclass=process permissive=1
+allow appspawn self:process { setsockcreate setexec };
 
 # avc:  denied  { create } for  pid=8797 comm="appspawn-mt" scontext=u:r:appspawn:s0 tcontext=u:r:subspawn:s0 tclass=unix_stream_socket permissive=1
 # avc:  denied  { bind } for  pid=8797 comm="appspawn-mt" scontext=u:r:appspawn:s0 tcontext=u:r:subspawn:s0 tclass=unix_stream_socket permissive=1
@@ -101,18 +101,8 @@ allow subspawn data_service_el1_file:dir { search getattr };
 #avc: denied { write getattr } scontext=u:r:subspawn:s0 tcontext=u:object_r:subspawn_socket:s0 tclass=sock_file
 allow subspawn subspawn_socket:sock_file { write getattr };
 
-#avc: denied { dyntransition sigkill signal } scontext=u:r:subspawn:s0 tcontext=u:r:normal_hap:s0 tclass=process
-allow subspawn normal_hap_attr:process { dyntransition sigkill signal };
-
-#avc: denied { dyntransition sigkill signal } scontext=u:r:subspawn:s0 tcontext=u:r:system_basic_hap:s0 tclass=process
-allow subspawn system_basic_hap_attr:process { dyntransition sigkill signal };
-
-#avc: denied { dyntransition sigkill signal } scontext=u:r:subspawn:s0 tcontext=u:r:system_core_hap:s0 tclass=process
-allow subspawn system_core_hap_attr:process { dyntransition sigkill signal };
-
 #avc:  denied  { dyntransition } for  pid=6731 comm="com.example.myapplication" scontext=u:r:subspawn:s0 tcontext=u:r:isolated_render:s0 tclass=process permissive=1
-#avc:  denied  { sigkill } for  pid=6729 comm="subspawn_10013" scontext=u:r:subspawn:s0 tcontext=u:r:isolated_render:s0 tclass=process permissive=1
-allow subspawn isolated_render:process { dyntransition sigkill };
+allow subspawn isolated_render:process dyntransition;
 
 #avc: denied { connect write } scontext=u:r:debug_hap:s0 tcontext=u:r:subspawn:s0 tclass=unix_dgram_socket
 allow hap_domain subspawn:unix_dgram_socket { connect write };
@@ -180,13 +170,3 @@ allow subspawn dev_xpm:chr_file { ioctl read write open };
 #avc: denied { ioctl } scontext=u:r:subspawn:s0 tcontext=u:object_r:dev_xpm:s0 tclass=chr_file ioctlcmd=0x7801
 #avc: denied { ioctl } scontext=u:r:subspawn:s0 tcontext=u:object_r:dev_xpm:s0 tclass=chr_file ioctlcmd=0x7802
 allowxperm subspawn dev_xpm:chr_file ioctl { 0x7801 0x7802 };
-
-# avc:  denied  { read open write ioctl } for  pid=6728 comm="subspawn" path="/dev/encaps" dev="mmcblk0p7" ino=2480 scontext=u:r:subspawn:s0 tcontext=u:object_r:dev_encaps:s0 tclass=chr_file permissive=1
-allow subspawn dev_encaps:chr_file { read open write ioctl };
-
-# avc:  denied  { ioctl } for  pid=6728 comm="subspawn" path="/dev/encaps" dev="mmcblk0p7" ino=2480 ioctlcmd=0x4518 scontext=u:r:subspawn:s0 tcontext=u:object_r:dev_encaps:s0 tclass=chr_file permissive=1
-# avc:  denied  { ioctl } for  pid=6728 comm="subspawn" path="/dev/encaps" dev="mmcblk0p7" ino=2480 ioctlcmd=0x451a scontext=u:r:subspawn:s0 tcontext=u:object_r:dev_encaps:s0 tclass=chr_file permissive=1
-# avc:  denied  { ioctl } for  pid=6728 comm="subspawn" path="/dev/encaps" dev="mmcblk0p7" ino=2480 ioctlcmd=0x451d scontext=u:r:subspawn:s0 tcontext=u:object_r:dev_encaps:s0 tclass=chr_file permissive=1
-# avc:  denied  { ioctl } for  pid=6728 comm="subspawn" path="/dev/encaps" dev="mmcblk0p7" ino=2480 ioctlcmd=0x451e scontext=u:r:subspawn:s0 tcontext=u:object_r:dev_encaps:s0 tclass=chr_file permissive=1
-# avc:  denied  { ioctl } for  pid=6728 comm="subspawn" path="/dev/encaps" dev="mmcblk0p7" ino=2480 ioctlcmd=0x451f scontext=u:r:subspawn:s0 tcontext=u:object_r:dev_encaps:s0 tclass=chr_file permissive=1
-allowxperm subspawn dev_encaps:chr_file ioctl { 0x4518 0x451a 0x451d 0x451e 0x451f };
