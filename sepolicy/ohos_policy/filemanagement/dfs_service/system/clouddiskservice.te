@@ -39,12 +39,9 @@ allow clouddiskservice data_service_file:dir { open read search watch_sb };
 # avc: denied { remove_name } for pid=4544, comm="/system/bin/sa_main" name="/service/el2/100/hmdfs/account/files/Docs/Download/1" dev="/dev/block/platform/b0000000.hi_pcie/by-name/userdata" ino=69374 scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:data_user_file:s0 tclass=dir permissive=1
 allow clouddiskservice data_user_file:dir { getattr open read search setattr write remove_name };
 
-# avc: denied { open } for pid=4275, comm="/system/bin/sa_main" path="/service/el2/100/hmdfs/account/files/Docs/Download/1" dev="/dev/block/platform/b0000000.hi_pcie/by-name/userdata" ino=69374 scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:data_user_file:s0 tclass=file permissive=1
 # avc: denied { unlink } for  pid=4544, comm="/system/bin/sa_main" name="/service/el2/100/hmdfs/account/files/Docs/Download/1" dev="/dev/block/platform/b0000000.hi_pcie/by-name/userdata" ino=69374 scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:data_user_file:s0 tclass=file permissive=1
-allow clouddiskservice data_user_file:file { getattr open read setattr write unlink };
+allow clouddiskservice data_user_file:file { getattr read setattr write unlink };
 
-# avc: denied { read write } for pid=4275, comm="/system/bin/sa_main" path="/dev/fuse" dev="tmpfs" scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:dev_fuse_file:s0 tclass=chr_file
-allow clouddiskservice dev_fuse_file:chr_file { read write };
 allow clouddiskservice dev_unix_socket:dir { search };
 allow clouddiskservice file_access_service:binder { call };
 allow clouddiskservice foundation:binder { call transfer };
@@ -66,16 +63,16 @@ allow clouddiskservice sa_file_access_service:samgr_class { get };
 allow clouddiskservice sa_filemanagement_cloud_disk_service:samgr_class { add get };
 allow clouddiskservice sa_foundation_cesfwk_service:samgr_class { get };
 
-# avc: denied { get } for pid=4275, service=5003 sid=u:r:clouddiskservice:s0 scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:sa_storage_manager_service:s0 tclass=samgr_class
-allow clouddiskservice sa_storage_manager_service:samgr_class { get };
+# avc: denied { search } for pid=23352, comm="/system/bin/sa_main" name="/service/el1/public/cloudfile" dev="/dev/block/platform/b0000000.hi_pcie/by-name/userdata" ino=10308 scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=dir permissions=0
+# avc: denied { write add_name } for pid=11180, comm="/system/bin/sa_main" name="/service/el1/public/cloudfile/cloud_data_statistic" dev="/dev/block/platform/b0000000.hi_pcie/by-name/userdata" ino=17084 scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=dir permissions=0
+allow clouddiskservice cloudfile_data_file:dir { search write add_name };
 
-# avc: denied { use } for pid=4275, path="/dev/fuse" scontext=u:r:clouddiskservice:s0 tcontext=u:r:storage_daemon:s0 tclass=fd
-allow clouddiskservice storage_daemon:fd { use };
+# avc: denied { create } for pid=9647, comm="/system/bin/sa_main" name="/service/el1/public/cloudfile/cloud_data_statistic/cloud_disk_placeholder_stat" dev="/dev/block/platform/b0000000.hi_pcie/by-name/userdata" ino=61374 scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=file permissions=0
+# avc: denied { write } for pid=9243, comm="/system/bin/sa_main" name="/service/el1/public/cloudfile/cloud_data_statistic/cloud_disk_placeholder_stat" dev="/dev/block/platform/b0000000.hi_pcie/by-name/userdata" ino=61939 scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=file permissions=0
+# avc: denied { open } for pid=9825, comm="/system/bin/sa_main" name="/service/el1/public/cloudfile/cloud_data_statistic/cloud_disk_placeholder_stat" dev="/dev/block/platform/b0000000.hi_pcie/by-name/userdata" ino=63217 scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=file permissions=0
+# avc: denied { read } for pid=13262, comm="/system/bin/sa_main" name="/service/el1/public/cloudfile/cloud_data_statistic/cloud_disk_placeholder_stat" dev="/dev/block/platform/b0000000.hi_pcie/by-name/userdata" ino=54931 scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=file permissions=0
+allow clouddiskservice cloudfile_data_file:file { create write open read };
 
-# avc: denied { call } for pid=4275, comm="/system/bin/sa_main" scontext=u:r:clouddiskservice:s0 tcontext=u:r:storage_manager:s0 tclass=binder
-allow clouddiskservice storage_manager:binder { call };
-
-# avc: denied { write add_name } for pid=4275, comm="/system/bin/sa_main" path="/mnt/data/xxxx" dev="tmpfs" scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:tmpfs:s0 tclass=dir
-# avc: denied { create } for pid=4275, comm="/system/bin/sa_main" path="/mnt/data/xxxx/cloud_disk_fuse" dev="tmpfs" scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:tmpfs:s0 tclass=dir
-# avc: denied { setattr } for pid=4275, comm="/system/bin/sa_main" path="/mnt/data/xxxx/cloud_disk_fuse/clouddiskservice" dev="tmpfs" scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:tmpfs:s0 tclass=dir
-allow clouddiskservice tmpfs:dir { add_name create setattr write };
+# avc: denied { read } for pid=17734, comm="/system/bin/sa_main" path="/data/service/el1/public/database/security_guard_service" dev="/dev/block/platform/b0000000.hi_pcie/by-name/userdata" ino=6769 scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:data_service_el1_file:s0 tclass=dir permissive=0
+# avc: denied { search } for pid=17734, comm="/system/bin/sa_main" dev="/dev/block/platform/b0000000.hi_pcie/by-name/userdata" ino=743 scontext=u:r:clouddiskservice:s0 tcontext=u:object_r:data_service_el1_file:s0 tclass=dir permissive=0
+allow clouddiskservice data_service_el1_file:dir { read search };
