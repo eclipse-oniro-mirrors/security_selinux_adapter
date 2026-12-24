@@ -13,3 +13,7 @@
 
 # avc: denied  { transfer } for pid=12884 comm="/system/bin/appspawn" scontext=o:r:normal_hap:s0 tcontext=u:r:font_manager_server:s0 tclass=binder permissive=1
 allow normal_hap_attr font_manager_server:binder { transfer };
+# avc: denied { call } for pid=12884 comm="/system/bin/appspawn" scontext=o:r:normal_hap:s0 tcontext=u:r:font_manager_server:s0 tclass=binder permissive=1
+allow normal_hap_attr font_manager_server:binder { call };
+# avc: denied { get } for service=66262 sid=o:r:normal_hap:s0 scontext=o:r:normal_hap:s0 tcontext=u:object_r:sa_font_manager_server:s0 tclass=samgr_class permissive=1
+allow normal_hap_attr sa_font_manager_server:samgr_class { get };
