@@ -203,6 +203,9 @@ allow subfoundation sa_device_usage_statistics_service:samgr_class { get };
 # avc: denied { transfer } for pid=1570, comm="/system/bin/sa_main" scontext=u:r:subfoundation:s0 tcontext=u:r:powermgr:s0 tclass=binder permissive=1
 allow subfoundation powermgr:binder { call transfer };
 
+# avc: denied { use } for pid=1778, comm="/system/bin/sa_main" name=anon dev=anon ino=anon ioctlcmd=0x0 scontext=u:r:subfoundation:s0 tcontext=u:r:powermgr:s0 tclass=fd permissive=1
+allow subfoundation powermgr:fd { use };
+
 # avc: denied { use } for pid=57825, comm="/system/bin/appspawn" path="anon_inode:dmabuf" dev="(null)" ino=0 scontext=u:r:subfoundation:s0 tcontext=u:r:system_core_hap:s0 tclass=fd permissive=1
 # avc: denied { use } for pid=63541, comm="/system/bin/appspawn" path="/dev/ashmem" dev="" ino=1 scontext=u:r:subfoundation:s0 tcontext=u:r:system_core_hap:s0 tclass=fd permissive=1
 allow subfoundation system_core_hap_attr:fd { use };
