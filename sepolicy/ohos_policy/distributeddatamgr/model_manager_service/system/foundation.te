@@ -12,4 +12,6 @@
 # limitations under the License.
 
 # The common event service (hosted by foundation) delivers the Wi-Fi events the service subscribed to.
+# avc:  denied  { call } for  pid=803 comm="OS_FFRT_1_0"
+#   scontext=u:r:foundation:s0 tcontext=u:r:dcas_service:s0 tclass=binder permissive=1
 allow foundation dcas_service:binder { call };

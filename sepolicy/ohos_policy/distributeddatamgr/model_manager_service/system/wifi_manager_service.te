@@ -12,4 +12,6 @@
 # limitations under the License.
 
 # Wi-Fi service: reply direction of the synchronous calls made by the service.
+# avc:  denied  { transfer } for  pid=6662 comm="OS_IPC_2_6675"
+#   scontext=u:r:wifi_manager_service:s0 tcontext=u:r:dcas_service:s0 tclass=binder permissive=1
 allow wifi_manager_service dcas_service:binder { transfer };
