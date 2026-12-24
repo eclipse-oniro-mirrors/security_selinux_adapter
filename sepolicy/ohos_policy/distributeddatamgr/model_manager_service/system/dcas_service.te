@@ -17,7 +17,10 @@ allow dcas_service data_file:dir { search };
 allow dcas_service data_service_el1_file:dir { search };
 
 # Own data directory: models, breakpoint files, install manifest, preference files.
-allow dcas_service dcas_service_file:dir create_dir_perms;
+# The directory rule uses the platform macro without ioctl: the CI check check_ioctl_xperm.py
+# requires an allowxperm rule for every "allow ... ioctl" rule, and the service issues no ioctl
+# on a directory.
+allow dcas_service dcas_service_file:dir create_dir_perms_without_ioctl;
 allow dcas_service dcas_service_file:file create_file_perms;
 allowxperm dcas_service dcas_service_file:file ioctl { 0x5413 };
 
