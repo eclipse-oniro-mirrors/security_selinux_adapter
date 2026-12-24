@@ -12,19 +12,36 @@
 # limitations under the License.
 
 # The service is started by init through sa_main with "secon" in dcas_service.cfg.
-# avc:  denied  { transition } for  pid=13422 comm="init"
-#   path="/system/bin/sa_main" dev="sda47"
-#   scontext=u:r:init:s0 tcontext=u:r:dcas_service:s0 tclass=process permissive=1
-# avc:  denied  { rlimitinh } for  pid=13422 comm="sa_main"
-#   scontext=u:r:init:s0 tcontext=u:r:dcas_service:s0 tclass=process permissive=1
-# avc:  denied  { siginh } for  pid=13422 comm="sa_main"
+# avc:  denied  { transition } for  pid=5274 comm="init"
+#   path="/system/bin/sa_main" dev="sda47" ino=416
+#   scontext=u:r:init:s0 tcontext=u:r:dcas_service:s0 tclass=process permissive=0
+# avc:  denied  { rlimitinh siginh } for  pid=5297 comm="sa_main"
 #   scontext=u:r:init:s0 tcontext=u:r:dcas_service:s0 tclass=process permissive=1
 allow init dcas_service:process { rlimitinh siginh transition };
 
-# "restorecon /data/service/el1/public/dcas_service" in dcas_service.cfg labels the data directory
-# with dcas_service_file (file_contexts); existing content keeps the generic label until then.
-allow init dcas_service_file:dir { getattr open read relabelto search };
+# The data directory of the service and its sub-directories "models" and "auth": the boot job of
+# dcas_service.cfg creates them (create, add_name, write), changes their owner and mode (setattr) and
+# labels the directory with "restorecon /data/service/el1/public/dcas_service" (relabelto, and getattr,
+# open, read and search to walk it).
+# avc:  denied  { relabelto } for  pid=1 comm="init"
+#   name="dcas_service" dev="sda63" ino=303
+#   scontext=u:r:init:s0 tcontext=u:object_r:dcas_service_file:s0 tclass=dir permissive=0
+# avc:  denied  { getattr } for  pid=1 comm="init"
+#   path="/data/service/el1/public/dcas_service/models" dev="sda63" ino=16724
+#   scontext=u:r:init:s0 tcontext=u:object_r:dcas_service_file:s0 tclass=dir permissive=0
+# avc:  denied  { setattr } for  pid=1 comm="init"
+#   name="dcas_service" dev="sda63" ino=22752
+#   scontext=u:r:init:s0 tcontext=u:object_r:dcas_service_file:s0 tclass=dir permissive=0
+# avc:  denied  { write } for  pid=1 comm="init"
+#   name="dcas_service" dev="sda63" ino=22752
+#   scontext=u:r:init:s0 tcontext=u:object_r:dcas_service_file:s0 tclass=dir permissive=0
+allow init dcas_service_file:dir { add_name create getattr open read relabelto search setattr write };
 
+# Files that exist in the directory when it is labelled are relabelled by the same call.
+# avc:  denied  { relabelto } for  pid=1 comm="init"
+#   name="install_models.json" dev="sda63" ino=21761
+#   scontext=u:r:init:s0 tcontext=u:object_r:dcas_service_file:s0 tclass=file permissive=0
+# avc:  denied  { getattr } for  pid=1 comm="init"
+#   path="/data/service/el1/public/dcas_service/model_ota_config.json" dev="sda63" ino=16754
+#   scontext=u:r:init:s0 tcontext=u:object_r:dcas_service_file:s0 tclass=file permissive=0
 allow init dcas_service_file:file { getattr relabelto };
-
-allow init data_service_el1_file:file { relabelfrom };
