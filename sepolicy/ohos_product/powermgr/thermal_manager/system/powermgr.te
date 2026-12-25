@@ -1,0 +1,25 @@
+# Copyright (c) 2026 SwanLink (Jiangsu) Technology Development Co., LTD.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Thermal-power linkage: rename and unlink are required by FileOperation::WriteFileAtomic(),
+# which persists the linkage snapshot as temp file + fsync + rename. Without them rename(2)
+# returns EACCES/EPERM, the atomic path degrades to a direct write, and remove() of the stale
+# temp file fails too. The dir class already holds add_name/remove_name in ohos_policy, so
+# only the file class needs these two.
+ohos_only(`
+    allow powermgr thermal_el0_data:file { rename unlink };
+
+    # wukong100 thermal service profile is overlaid from /sys_prod/etc/thermal_config
+    allow powermgr sys_prod_file:dir { search };
+    allow powermgr sys_prod_file:file { getattr open read map };
+')
