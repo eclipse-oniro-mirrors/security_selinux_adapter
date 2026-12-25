@@ -115,7 +115,6 @@ developer_only(`
     # avc: denied { read } for pid=9381, comm="uitest", path="/data/service/el2/100/hmdfs/account/files/Docs/agent.so" scontext=u:r:uitest:s0 tcontext=u:object_r:data_user_file:s0 tclass=file permissive=0
     allow uitest data_user_file:file { getattr read };
 
-    
     # avc: denied { call } for pid=6358, comm="uitest", scontext=u:r:uitest:s0 tcontext=u:r:accesstoken_service:s0 tclass=binder permissive=0
     allow uitest accesstoken_service:binder { call };
 

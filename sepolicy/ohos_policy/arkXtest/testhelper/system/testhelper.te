@@ -65,10 +65,10 @@ developer_only(`
     # avc: denied { getattr map open read } for pid=9611, comm="testhelper", name="/device_view/local/files/Docs" dev="/data/service/el2/100/hmdfs/account" scontext=u:r:testhelper:s0 tcontext=u:object_r:system_usr_file:s0 tclass=file permissive=0
     allow testhelper system_usr_file:file { getattr map open read };
 
-    # avc: denied { call } for pid=3503, comm="testhelper", scontext=u:r:testhelper:s0 tcontext=u:r:accesstoken_service:s0 tclass=binder permissive=0
+    # avc: denied { call } for pid=9611, comm="testhelper", scontext=u:r:testhelper:s0 tcontext=u:r:accesstoken_service:s0 tclass=binder permissive=0
     allow testhelper accesstoken_service:binder { call };
 
-    # avc: denied { get } for service=3503 sid=u:r:testhelper:s0 scontext=u:r:testhelper:s0 tcontext=u:object_r:sa_accesstoken_manager_service:s0 tclass=samgr_class permissive=0
+    # avc: denied { get } for service=9611 sid=u:r:testhelper:s0 scontext=u:r:testhelper:s0 tcontext=u:object_r:sa_accesstoken_manager_service:s0 tclass=samgr_class permissive=0
     allow testhelper sa_accesstoken_manager_service:samgr_class { get };
 
     # avc: denied { signal } for pid=10385 scontext=u:r:kernel:s0 tcontext=u:r:testhelper:s0 tclass=process permissive=0
