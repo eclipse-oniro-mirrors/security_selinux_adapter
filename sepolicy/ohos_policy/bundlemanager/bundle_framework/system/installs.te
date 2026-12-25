@@ -354,3 +354,11 @@ allowxperm installs cloudfile_data_file:file ioctl { 0x5413 0xf50c 0xf546 0xf547
 # internal WAL/journal cleanup. Not AVC-derived (not hit in collection runs), added
 # for completeness so the defensive rebuild path is not silently denied.
 allow installs cloudfile_data_file:file { unlink };
+
+# unlink(2) is doubly authorized by SELinux: dir:remove_name on the containing
+# directory plus file:unlink on the target. Without remove_name the journal sidecar
+# unlink (commit cleanup under DELETE mode, and journal delete on connection close
+# under TRUNCATE mode) is denied with EACCES, which made CREATE TABLE fail with
+# SQLITE_IOERR_DELETE (error 13). Not AVC-derived; paired with the file unlink rule
+# above so the whole unlink chain is authorized.
+allow installs cloudfile_data_file:dir { remove_name };
