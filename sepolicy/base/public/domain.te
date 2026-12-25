@@ -93,7 +93,7 @@ dontaudit domain domain:process noatsecure;
 neverallow { domain -init } dev_parameters_file:file write;
 neverallow { domain -init updater_only(`-updater') } data_parameters:dir never_write_dir;
 
-neverallow { domain -init -appspawn -nwebspawn -cjappspawn -nativespawn -rgm_violator_ohos_proc_file_mounton } proc_file:{ file dir } mounton;
+neverallow { domain -init -appspawn -nwebspawn -cjappspawn -nativespawn -rgm_violator_ohos_proc_file_mounton pc_only(`-claw_sandbox_loader') tablet_hybrid_only(`-claw_sandbox_loader') } proc_file:{ file dir } mounton;
 
 #todo audio edm hidump installs location multimodalinput netmanager normal pwer thermal..
 #neverallow { domain -init -foundation } data_file:dir { write add_name remove_name };
@@ -262,9 +262,9 @@ neverallow { domain -cgroup_creator -rgm_violator_ohos_cgroup_file_create } cgro
 
 neverallow { domain -init } debugfs:{ file lnk_file } never_rw_file;
 
-neverallow { domain -init -appspawn -nwebspawn -cjappspawn -nativespawn -normal_hap_attr -system_fonts_file_violator_dir_mounton -rgm_violator_system_file_mounton -vpn_isolate_hap } system_file_attr:dir_file_class_set mounton;
+neverallow { domain -init -appspawn -nwebspawn -cjappspawn -nativespawn -normal_hap_attr -system_fonts_file_violator_dir_mounton -rgm_violator_system_file_mounton -vpn_isolate_hap pc_only(`-claw_sandbox_loader') tablet_hybrid_only(`-claw_sandbox_loader') } system_file_attr:dir_file_class_set mounton;
 
-neverallow { domain -init -appspawn -nwebspawn -cjappspawn -nativespawn -normal_hap_attr -rgm_violator_vendor_file_mounton } vendor_file_attr:dir_file_class_set mounton;
+neverallow { domain -init -appspawn -nwebspawn -cjappspawn -nativespawn -normal_hap_attr -rgm_violator_vendor_file_mounton pc_only(`-claw_sandbox_loader') tablet_hybrid_only(`-claw_sandbox_loader') } vendor_file_attr:dir_file_class_set mounton;
 
 neverallow { domain -init -kernel -hap_domain -locationhub
              -audio_host updater_only(`-updater -updater_binary') -vpn_isolate_hap -rgm_violator_ohos_data_file_unlink } data_file:file never_write_file;

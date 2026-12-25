@@ -21,7 +21,7 @@ typeattribute normal_hap normal_hap_attr;
 typeattribute debug_hap normal_hap_attr;
 typeattribute debug_hap debug_hap_attr;
 
-neverallow { normal_hap_attr -hap_domain_kernel_violators } { domain -normal_hap_attr }:file never_rw_file;
+neverallow { normal_hap_attr -hap_domain_kernel_violators } { domain -normal_hap_attr pc_only(`-claw_sandbox_loader') tablet_hybrid_only(`-claw_sandbox_loader') }:file never_rw_file;
 neverallow { hap_domain -normal_hap_attr } normal_hap_attr:file never_rw_file;
 neverallow { domain -init -normal_hap_attr -processdump developer_only(`-lldb_server -hiperf -native_daemon') debug_only(`-hiperf') -violator_lldb_server_ptrace } normal_hap_attr:process ptrace;
 
@@ -102,7 +102,7 @@ neverallow { hap_domain -hap_domain_kernel_violators } self:{ capability capabil
 #haps can't modify files of other domain.
 neverallow hap_domain { domain -hap_domain }:file never_write_file;
 
-neverallow { hap_domain -hap_domain_kernel_violators } { domain -hap_domain }:file never_rw_file;
+neverallow { hap_domain -hap_domain_kernel_violators } { domain -hap_domain pc_only(`-claw_sandbox_loader') tablet_hybrid_only(`-claw_sandbox_loader') }:file never_rw_file;
 
 neverallow hap_domain vendor_file_attr:dir never_write_dir;
 #limit hap access vendor.
@@ -213,7 +213,7 @@ neverallow { domain -appspawn -hap_domain -installs -storage_daemon  -distribute
 neverallow { normal_hap_attr -normal_hap_system_basic_hap_data_file_violators } system_basic_hap_data_file_attr:dir_file_class_set { create unlink open };
 
 #limit access to normal_hap_data_file_attr
-neverallow { domain -hap_domain -installs -distributeddata -storage_daemon -processdump -hiview -download_server developer_only(`-input_isolate_debug_hap') -input_isolate_hap -appspawn -distributedfiledaemon -cloudfiledaemon -file_migrate_hap_data_file_attr_violator_opt -rgm_violator_normal_hap_data_file_attr_dir_file_create_unlink updater_only(`-updater') developer_only(`-sqlite3') -vpn_isolate_hap -print_isolate_hap } normal_hap_data_file_attr:dir_file_class_set { create unlink };
+neverallow { domain -hap_domain -installs -distributeddata -storage_daemon -processdump -hiview -download_server developer_only(`-input_isolate_debug_hap') -input_isolate_hap -appspawn -distributedfiledaemon -cloudfiledaemon -file_migrate_hap_data_file_attr_violator_opt -rgm_violator_normal_hap_data_file_attr_dir_file_create_unlink updater_only(`-updater') developer_only(`-sqlite3') -vpn_isolate_hap -print_isolate_hap pc_only(`-claw_sandbox_loader') tablet_hybrid_only(`-claw_sandbox_loader') } normal_hap_data_file_attr:dir_file_class_set { create unlink };
 
 neverallow { domain -hap_domain -installs -accesstoken_service -appspawn -nwebspawn -nativespawn -cjappspawn -distributeddata -storage_daemon -processdump -hiview -download_server developer_only(`-input_isolate_debug_hap') -input_isolate_hap -cloudfiledaemon -normal_hap_data_file_attr_violator_dir -rgm_violator_normal_hap_data_file_attr_dir -distributedfiledaemon -pasteboard_service developer_only(`-hdcd') updater_only(`-updater') -init -distributed_isolate_hap -backup_sa developer_only(`-sqlite3') -vpn_isolate_hap -print_isolate_hap -native_daemon -security_guard -claw_sandbox_loader} normal_hap_data_file_attr:dir *;
 neverallow security_guard normal_hap_data_file_attr:dir ~{ search };
@@ -241,8 +241,8 @@ neverallow hap_domain dev_input_file:chr_file ~getattr;
 neverallow hap_domain hdcd_socket:sock_file write;
 
 # can't execute data file unless hap.
-neverallow { domain -hap_domain -nwebspawn -cupsd -print_driver -violator_execute_no_trans_data_file_attr -data_file_attr_violator_exec developer_only(`-hnp_native') -updater_binary} { data_file_attr }:file { execute_no_trans };
-neverallow { domain -hap_domain -nwebspawn -isolated_render -isolated_gpu -input_isolate_hap -cupsd -print_driver -violator_execute_data_file_attr -sane_service -data_file_attr_violator_exec -processdump developer_only(`-uitest -input_isolate_debug_hap -hnp_native -hiperf -native_daemon') debug_only(`-init') -updater_binary -vpn_isolate_hap -print_isolate_hap } data_file_attr:file { execute };
+neverallow { domain -hap_domain -nwebspawn -cupsd -print_driver -violator_execute_no_trans_data_file_attr -data_file_attr_violator_exec developer_only(`-hnp_native') -updater_binary pc_only(`-claw_sandbox_loader') tablet_hybrid_only(`-claw_sandbox_loader') } { data_file_attr }:file { execute_no_trans };
+neverallow { domain -hap_domain -nwebspawn -isolated_render -isolated_gpu -input_isolate_hap -cupsd -print_driver -violator_execute_data_file_attr -sane_service -data_file_attr_violator_exec -processdump developer_only(`-uitest -input_isolate_debug_hap -hnp_native -hiperf -native_daemon') debug_only(`-init') -updater_binary -vpn_isolate_hap -print_isolate_hap pc_only(`-claw_sandbox_loader') tablet_hybrid_only(`-claw_sandbox_loader') } data_file_attr:file { execute };
 
 neverallow isolated_gpu { data_file_attr -data_app_el1_file -violator_isolated_gpu_execute_data_file_attr }:file { execute };
 neverallow isolated_render { data_file_attr -data_app_el1_file -violator_isolated_render_execute_data_file_attr }:file { execute };
