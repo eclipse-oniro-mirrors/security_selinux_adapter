@@ -202,4 +202,5 @@ debug_only(`
 
 # rdb audit dumps records to /data/log/hiaudit/rdb
 allow accesstoken_service data_log:dir { add_name getattr open read search write create remove_name };
-allow accesstoken_service data_log:file { create getattr open read rename write unlink append };
+# avc:  denied  { lock } for  pid=1063 comm="/system/bin/sa_main" path="/data/log/hiaudit/rdb/3020/events.lock" scontext=u:r:accesstoken_service:s0 tcontext=u:object_r:data_log:s0 tclass=file permissive=0
+allow accesstoken_service data_log:file { create getattr open read rename write unlink append lock };
