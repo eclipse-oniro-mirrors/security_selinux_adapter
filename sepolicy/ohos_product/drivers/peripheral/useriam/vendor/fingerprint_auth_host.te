@@ -1,0 +1,25 @@
+# Copyright (c) 2026 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# TEE CA: fingerprint TA is loaded from /vendor/etc/passthrough/teeos/ta
+allow fingerprint_auth_host sa_ca_daemon_service:samgr_class { get };
+typeattribute fingerprint_auth_host tee_ca_client;
+allow fingerprint_auth_host tee_ca_daemon_server:binder { call transfer };
+allow fingerprint_auth_host dev_ashmem_file:chr_file { open };
+allow fingerprint_auth_host tee_ca_daemon_server:fd { use };
+allow fingerprint_auth_host tee_ta_sec_file:dir { search };
+allow fingerprint_auth_host tee_ta_sec_file:file { open read getattr };
+
+# FPC1020 sensor over UART: /dev/ttyUSB* (FTDI) and /dev/ttyS* are tty_device.
+allow fingerprint_auth_host tty_device:chr_file { open read write ioctl getattr };
+allowxperm fingerprint_auth_host tty_device:chr_file ioctl { 0x5401 0x5402 0x5403 0x5404 0x540b 0x5411 0x541b };
