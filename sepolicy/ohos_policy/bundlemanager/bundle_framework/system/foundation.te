@@ -184,3 +184,10 @@ binder_call(foundation, accesstoken_service);
 
 # avc: denied { getattr } for pid=1540, comm="/system/bin/sa_main" path="/data/log/hiaudit/rdb" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=1130 scontext=u:r:foundation:s0 tcontext=u:object_r:data_log:s0 tclass=dir permissive=0
 allow foundation data_log:dir { getattr };
+
+# avc: denied { remove_name } for pid=38465, comm="/system/bin/sa_main" name="/log/hiaudit/rdb/5523" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=6380 scontext=u:r:foundation:s0 tcontext=u:object_r:data_log:s0 tclass=dir permissive=1
+allow foundation data_log:dir { remove_name };
+# avc: denied { lock } for pid=38465, comm="/system/bin/sa_main" path="/data/log/hiaudit/rdb/5523/events.lock" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=5199 scontext=u:r:foundation:s0 tcontext=u:object_r:data_log:s0 tclass=file permissive=1
+# avc: denied { rename } for pid=38465, comm="/system/bin/sa_main" name="/log/hiaudit/rdb/5523/events.log" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=5195 scontext=u:r:foundation:s0 tcontext=u:object_r:data_log:s0 tclass=file permissive=1
+# avc: denied { unlink } for pid=1553, comm="/system/bin/sa_main" name="/log/hiaudit/rdb/5523/events.1.log" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=5978 scontext=u:r:foundation:s0 tcontext=u:object_r:data_log:s0 tclass=file permissive=1
+allow foundation data_log:file { lock rename unlink };
