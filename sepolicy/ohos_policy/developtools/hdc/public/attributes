@@ -13,8 +13,8 @@
 
 attribute cap_violator_resource;
 attribute cap_violator_systime;
-attribute violator_cap_linux_immutable;
-attribute violator_cap_net_broadcast;
-attribute violator_cap_sys_tty_config;
-attribute violator_cap_block_suspend;
+attribute violator_cap_linuximmutable;
+attribute violator_cap_netbroadcast;
+attribute violator_cap_systtyconfig;
+attribute violator_cap_blocksuspend;
 attribute hiviewdfx_profiler_param_violator;
