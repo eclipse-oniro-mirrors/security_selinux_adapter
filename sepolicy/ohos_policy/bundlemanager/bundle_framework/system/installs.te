@@ -326,3 +326,39 @@ allow installs data_app_el1_file:lnk_file { create read };
 # avc: denied { rename } for pid=2719, comm="/system/bin/sa_main"  name="/app/el1/bundle/public/com.test.myapplication/libs/arm64/libc++_shared.so" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=52472 scontext=u:r:installs:s0 tcontext=u:object_r:system_lib_file:s0 tclass=lnk_file permissive=0
 # avc: denied { getattr } for pid=2719, comm="/system/bin/sa_main"  name="/app/el1/bundle/public/com.test.myapplication/libs/arm64/libc++_shared.so" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=52472 scontext=u:r:installs:s0 tcontext=u:object_r:system_lib_file:s0 tclass=lnk_file permissive=0
 allow installs system_lib_file:lnk_file { relabelto unlink rename getattr };
+
+#avc: denied { getattr } for pid=2552, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=7499 scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=dir permissive=0
+#avc: denied { ioctl } for pid=44005, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=7499 ioctlcmd=0xf546 scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=dir permissive=1
+#avc: denied { open } for pid=44005, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=7499 scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=dir permissive=1
+allow installs cloudfile_data_file:dir { getattr ioctl open };
+
+#avc: denied { append } for pid=2552, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb/decompress_record.db-compare" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=49998 scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=file permissive=1
+#avc: denied { getattr } for pid=4403, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb/decompress_record.db" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=7503 scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=file permissive=1
+#avc: denied { ioctl } for pid=4403, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb/decompress_record.db" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=7503 ioctlcmd=0xf50c scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=file permissive=1
+#avc: denied { map } for pid=4403, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb/decompress_record.db-dwr" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=49994 scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=file permissive=1
+allow installs cloudfile_data_file:file { append getattr ioctl map };
+
+#avc: denied { ioctl } for pid=44005, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=7499 ioctlcmd=0xf546 scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=dir permissive=1
+#avc: denied { ioctl } for pid=2552, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=7499 ioctlcmd=0xf547 scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=dir permissive=1
+allowxperm installs cloudfile_data_file:dir ioctl { 0xf546 0xf547 };
+
+#avc: denied { ioctl } for pid=2552, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb/decompress_record.db-compare" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=49998 ioctlcmd=0x5413 scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=file permissive=1
+#avc: denied { ioctl } for pid=4403, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb/decompress_record.db" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=7503 ioctlcmd=0xf50c scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=file permissive=1
+#avc: denied { ioctl } for pid=4403, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb/decompress_record.db" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=7503 ioctlcmd=0xf546 scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=file permissive=1
+#avc: denied { ioctl } for pid=2552, comm="/system/bin/sa_main" path="/data/service/el1/public/cloudfile/fake_decompress/rdb/decompress_record.db" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=7503 ioctlcmd=0xf547 scontext=u:r:installs:s0 tcontext=u:object_r:cloudfile_data_file:s0 tclass=file permissive=1
+allowxperm installs cloudfile_data_file:file ioctl { 0x5413 0xf50c 0xf546 0xf547};
+
+# Allow installs to unlink the decompress record db and its rdb sidecar files
+# (-wal/-shm/-compare/-dwr). Needed by DecompressRecordStore::CleanupResidualWal
+# defensive rebuild when residual WAL sidecars are left over, and by SQLite/rdb
+# internal WAL/journal cleanup. Not AVC-derived (not hit in collection runs), added
+# for completeness so the defensive rebuild path is not silently denied.
+allow installs cloudfile_data_file:file { unlink };
+
+# unlink(2) is doubly authorized by SELinux: dir:remove_name on the containing
+# directory plus file:unlink on the target. Without remove_name the journal sidecar
+# unlink (commit cleanup under DELETE mode, and journal delete on connection close
+# under TRUNCATE mode) is denied with EACCES, which made CREATE TABLE fail with
+# SQLITE_IOERR_DELETE (error 13). Not AVC-derived; paired with the file unlink rule
+# above so the whole unlink chain is authorized.
+allow installs cloudfile_data_file:dir { remove_name };
