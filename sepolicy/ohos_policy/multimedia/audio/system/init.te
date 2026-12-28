@@ -37,3 +37,18 @@ allow init data_data_file:dir { relabelfrom };
 allow init data_data_pulse_dir:dir { add_name create getattr open read relabelto remove_name search setattr write };
 
 allow init native_socket:sock_file { unlink };
+
+# avc: denied { create } for pid=23030, comm="/bin/init"  name="/service/el2/public/audio_suite/algorithm_res/metronome" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=51101 scontext=u:r:init:s0 tcontext=u:object_r:audio_suite_public_data_file:s0 tclass=dir permissive=1
+# avc: denied { getattr } for pid=23030, comm="/bin/init"  path="/data/service/el2/public/audio_suite" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=49081 scontext=u:r:init:s0 tcontext=u:object_r:audio_suite_public_data_file:s0 tclass=dir permissive=1
+# avc: denied { open } for pid=23030, comm="/bin/init"  path="/data/service/el2/public/audio_suite/algorithm_res/metronome" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=51101 scontext=u:r:init:s0 tcontext=u:object_r:audio_suite_public_data_file:s0 tclass=dir permissive=1
+# avc: denied { read } for pid=23030, comm="/bin/init"  path="/data/service/el2/public/audio_suite/algorithm_res/metronome" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=51101 scontext=u:r:init:s0 tcontext=u:object_r:audio_suite_public_data_file:s0 tclass=dir permissive=1
+# avc: denied { relabelto } for pid=16880, comm="/bin/init"  name="/service/el2/public/audio_suite" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=49081 scontext=u:r:init:s0 tcontext=u:object_r:audio_suite_public_data_file:s0 tclass=dir permissive=1
+# avc: denied { search } for pid=23030, comm="/bin/init"  name="/service/el2/public/audio_suite" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=49081 scontext=u:r:init:s0 tcontext=u:object_r:audio_suite_public_data_file:s0 tclass=dir permissive=1
+# avc: denied { setattr } for pid=23030, comm="/bin/init"  name="/service/el2/public/audio_suite" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=49081 scontext=u:r:init:s0 tcontext=u:object_r:audio_suite_public_data_file:s0 tclass=dir permissive=1
+# avc: denied { write add_name search } for pid=23030, comm="/bin/init"  name="/service/el2/public/audio_suite/algorithm_res" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=49082 scontext=u:r:init:s0 tcontext=u:object_r:audio_suite_public_data_file:s0 tclass=dir permissive=1
+allow init audio_suite_public_data_file:dir { create getattr open read relabelto search setattr write add_name };
+
+# avc: denied { relabelto } for pid=16501, comm="/bin/init"  name="/service/el2/public/audio_suite/download_pending_tasks.xml" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=75637 scontext=u:r:init:s0 tcontext=u:object_r:audio_suite_public_data_file:s0 tclass=file permissive=1
+# avc: denied { getattr } for pid=23030, comm="/bin/init"  path="/data/service/el2/public/audio_suite/download_pending_tasks.xml" dev="/dev/block/platform/ee560000.ufs/by-name/userdata" ino=49805 scontext=u:r:init:s0 tcontext=u:object_r:audio_suite_public_data_file:s0 tclass=file permissive=1
+allow init audio_suite_public_data_file:file { getattr relabelto };
+
