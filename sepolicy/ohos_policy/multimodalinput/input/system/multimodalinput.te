@@ -66,6 +66,7 @@ allow multimodalinput resource_schedule_service:dir { search };
 allow multimodalinput rootfs:chr_file { write };
 # avc: denied { get } for service=801 pid=830 scontext=u:r:multimodalinput:s0 tcontext=u:object_r:sa_accessibleabilityms:s0 tclass=samgr_class permissive=0
 allow multimodalinput sa_accessibleabilityms:samgr_class { get };
+binder_call(multimodalinput, accessibility);
 allow multimodalinput sa_audio_policy_service:samgr_class { get };
 allow multimodalinput sa_device_service_manager:samgr_class { get };
 allow multimodalinput sa_distributeddata_service:samgr_class { get };
