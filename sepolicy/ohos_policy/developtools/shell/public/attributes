@@ -27,3 +27,4 @@ attribute violator_system_core_hap_attr_file_read;
 attribute violator_normal_hap_proc_net_dir_read;
 attribute violator_normal_hap_filesystem_read;
 attribute violator_sqlite3_exec;
+attribute violator_type_transition_process_signal;
