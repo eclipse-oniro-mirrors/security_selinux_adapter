@@ -135,7 +135,8 @@ allow appspawn tmpfs:file { create mounton open unlink};
 allow appspawn tmpfs:lnk_file { create };
 allow appspawn vendor_lib_file:dir { mounton getattr };
 allow appspawn self:process execmem;
-allowxperm appspawn dev_at_file:chr_file ioctl { 0x4102 0x410b 0x4112 0x4114 0x4115 0x4116 0x4118 };
+# avc: denied { ioctl } ioctlcmd=0x4126 scontext=u:r:appspawn:s0 tcontext=u:object_r:dev_at_file:s0 tclass=chr_file
+allowxperm appspawn dev_at_file:chr_file ioctl { 0x4102 0x410b 0x4112 0x4114 0x4115 0x4116 0x4118 0x4126 };
 allow appspawn dev_xpm:chr_file { open read write ioctl };
 allow appspawn system_file:file { map };
 allow appspawn nwebspawn:process{ dyntransition };
