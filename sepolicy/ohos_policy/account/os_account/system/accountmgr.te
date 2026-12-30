@@ -171,6 +171,12 @@ allow accountmgr device_manager:binder { call };
 # avc: denied { call } for pid=1884, comm="/system/bin/sa_main" scontext=u:r:accountmgr:s0 tcontext=u:r:softbus_server:s0 tclass=binder permissive=0
 allow accountmgr softbus_server:binder { call };
 
+#avc: denied { search } for pid=2098, comm="/system/bin/sa_main"  name="/1725" dev="" ino=5506 scontext=u:r:accountmgr:s0 tcontext=u:r:useriam:s0 tclass=dir permissive=0
+allow accountmgr useriam:dir { search };
+#avc: denied { read } for pid=2088, comm="/system/bin/sa_main"  path="/proc/1696/status" dev="" ino=5604 scontext=u:r:accountmgr:s0 tcontext=u:r:useriam:s0 tclass=file permissive=0
+#avc: denied { open } for pid=2100, comm="/system/bin/sa_main"  path="/proc/1710/status" dev="" ino=5716 scontext=u:r:accountmgr:s0 tcontext=u:r:useriam:s0 tclass=file permissive=0
+allow accountmgr useriam:file { open read };
+
 # add for test
 debug_only(`
     allow accountmgr sh:binder { call };
