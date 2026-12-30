@@ -28,4 +28,7 @@ attribute rgm_violator_su_process_dyntransition;
 attribute rgm_violator_domain;
 attribute rgm_violator_sadomain;
 attribute rgm_violator_domain_oh_to_box;
-
+attribute rgm_violator_normal_hap_chr_file_open;
+attribute rgm_violator_normal_hap_chr_file_read;
+attribute rgm_violator_normal_hap_chr_file_write;
+attribute rgm_violator_normal_hap_chr_file_ioctl;
