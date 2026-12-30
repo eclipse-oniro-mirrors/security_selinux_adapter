@@ -168,7 +168,8 @@ neverallow hap_domain { domain -hap_domain -vpn_isolate_hap }:process ptrace;
 neverallow { domain -init -hap_domain -processdump developer_only(`-lldb_server -hiperf -native_daemon') debug_only(`-hiperf') -violator_lldb_server_ptrace } hap_domain:process ptrace;
 
 #hap don't bother other domain.
-neverallow hap_domain { domain -hap_domain }:process { sigkill sigstop signal };
+neverallow hap_domain { domain -hap_domain -violator_type_transition_process_signal }:process { signal };
+neverallow hap_domain { domain -hap_domain }:process { sigkill sigstop };
 
 #file acess limit.
 neverallow hap_domain rootfs:dir_file_class_set { create write setattr relabelfrom relabelto append unlink link rename };
