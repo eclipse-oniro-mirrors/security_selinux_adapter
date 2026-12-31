@@ -14,7 +14,8 @@
 neverallow print_isolate_hap {data_file_attr -data_app_el1_file }:file { execute };
 
 allow accountmgr print_isolate_hap:binder { transfer };
-allow appspawn print_isolate_hap:process { dyntransition };
+# avc: denied { sigkill } for pid=685, comm="/system/bin/appspawn"  scontext=u:r:appspawn:s0 tcontext=u:r:print_isolate_hap:s0 tclass=process permissive=0
+allow appspawn print_isolate_hap:process { dyntransition sigkill };
 allow foundation print_isolate_hap:binder { call transfer };
 allow netmanager print_isolate_hap:binder { call };
 allow param_watcher print_isolate_hap:binder { call };
