@@ -115,6 +115,12 @@ allow print_service print_driver_tmp:dir { search write remove_name read open };
 
 allow print_service print_driver_tmp:file { getattr open read unlink };
 allow print_service print_driver_read:dir { search };
+
+# avc: denied { getattr } for pid=16152, comm="/system/bin/sa_main" path="/data/service/el1/public/print_service/cups/ppd/EPSON_L3250_Series.ppd" dev="/dev/block/platform/fab00000.ufs/by-name/userdata" ino=48659 scontext=u:r:print_service:s0 tcontext=u:object_r:print_driver_read:s0 tclass=file permissive=1
+# avc: denied { read } for pid=16152, comm="/system/bin/sa_main" path="/data/service/el1/public/print_service/cups/ppd/EPSON_L3250_Series.ppd" dev="/dev/block/platform/fab00000.ufs/by-name/userdata" ino=48659 scontext=u:r:print_service:s0 tcontext=u:object_r:print_driver_read:s0 tclass=file permissive=1
+# avc: denied { open } for pid=16152, comm="/system/bin/sa_main" path="/data/service/el1/public/print_service/cups/ppd/EPSON_L3250_Series.ppd" dev="/dev/block/platform/fab00000.ufs/by-name/userdata" ino=48659 scontext=u:r:print_service:s0 tcontext=u:object_r:print_driver_read:s0 tclass=file permissive=1
+allow print_service print_driver_read:file { getattr open read };
+
 allow print_service sa_foundation_appms:samgr_class { get };
 allow print_service sa_distributeddata_service:samgr_class { get };
 allow print_service distributeddata:binder { call };
